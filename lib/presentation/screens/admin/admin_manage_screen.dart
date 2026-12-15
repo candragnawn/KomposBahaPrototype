@@ -81,13 +81,13 @@ class AdminManageScreen extends StatelessWidget {
         SliverToBoxAdapter(
           child: KbResponsive(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   for (final g in groups) ...[
-                    Text(g.$1, style: AppTypography.titleMedium),
-                    const SizedBox(height: 10),
+                    Text(g.$1, style: AppTypography.titleSmall),
+                    const SizedBox(height: 8),
                     KbMenuGroup(children: [
                       for (final m in g.$2)
                         KbMenuTile(
@@ -99,7 +99,7 @@ class AdminManageScreen extends StatelessWidget {
                           onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => m.page)),
                         ),
                     ]),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 18),
                   ],
                 ],
               ),

@@ -126,6 +126,11 @@ class AppProvider extends ChangeNotifier {
           // Pengaman: pastikan selalu ada admin.
           _users.addAll(SeedData.baseUsers(DateTime.now()).where((u) => u.role == UserRole.admin));
         }
+        final version = (data['version'] as num?)?.toInt() ?? 1;
+        if (version < 2) {
+          _migrateToV2();
+          await _db.save(_toJson());
+        }
       }
       _onboardingSeen = await _db.getOnboardingSeen();
       _textScale = await _db.getTextScale();
@@ -159,7 +164,7 @@ class AppProvider extends ChangeNotifier {
   }
 
   Map<String, dynamic> _toJson() => {
-        'version': 1,
+        'version': 2,
         'users': _users.map((e) => e.toJson()).toList(),
         'orders': _orders.map((e) => e.toJson()).toList(),
         'rewards': _rewards.map((e) => e.toJson()).toList(),
@@ -195,6 +200,46 @@ class AppProvider extends ChangeNotifier {
     _announcements = _list(j['announcements'], Announcement.fromJson);
     final s = j['settings'];
     _settings = s is Map ? AppSettings.fromJson(Map<String, dynamic>.from(s)) : SeedData.baseSettings(DateTime.now());
+  }
+
+  /// Migrasi data lokal dari versi 1 ke versi 2 (7 Banjar Dinas & katalog sembako/kebutuhan RT).
+  void _migrateToV2() {
+    const legacyMap = {
+      'Baha Kaja': 'Busana Kaja',
+      'Baha Tengah': 'Kedua',
+      'Baha Kelod': 'Busana Kelod',
+      'Munggu Baha': 'Pengabetan',
+    };
+    if (_settings.banjarList.isEmpty || _settings.banjarList.every((b) => legacyMap.containsKey(b))) {
+      _settings = _settings.copyWith(banjarList: AppSettings.defaultBanjars);
+    }
+    for (int i = 0; i < _users.length; i++) {
+      final mapped = legacyMap[_users[i].banjar];
+      if (mapped != null) _users[i] = _users[i].copyWith(banjar: mapped);
+    }
+    for (int i = 0; i < _orders.length; i++) {
+      final mapped = legacyMap[_orders[i].banjar];
+      if (mapped != null) _orders[i] = _orders[i].copyWith(banjar: mapped);
+    }
+    final redeemedIds = _redemptions.map((r) => r.rewardId).toSet();
+    const legacyCategories = {'bibit', 'pertanian', 'alat'};
+    final migratedRewards = <Reward>[];
+    for (final r in _rewards) {
+      if (legacyCategories.contains(r.category)) {
+        if (redeemedIds.contains(r.id)) {
+          migratedRewards.add(r.copyWith(isActive: false));
+        }
+      } else {
+        migratedRewards.add(r);
+      }
+    }
+    final existingNames = migratedRewards.map((r) => r.name.toLowerCase()).toSet();
+    for (final r in SeedData.baseRewards(DateTime.now())) {
+      if (!existingNames.contains(r.name.toLowerCase())) {
+        migratedRewards.add(r);
+      }
+    }
+    _rewards = migratedRewards;
   }
 
   /// Simpan & beri tahu UI.
@@ -285,7 +330,7 @@ class AppProvider extends ChangeNotifier {
     _sessionId = id;
     _notify(id, 'Selamat datang, ${user.name}!',
         'Akun GOBAHA Anda sudah aktif. Yuk setor kompos pertama Anda dan kumpulkan poin.', 'info');
-    _notifyRole(UserRole.admin, 'Warga baru terdaftar', '${user.name} (Banjar $banjar) baru saja mendaftar.', 'info');
+    _notifyRole(UserRole.admin, 'Warga baru terdaftar', '${user.name} (${Fmt.banjarLabel(banjar)}) baru saja mendaftar.', 'info');
     _commit();
     await _db.setSession(id);
     return null;
@@ -470,7 +515,7 @@ class AppProvider extends ChangeNotifier {
       updatedAt: now,
     );
     _orders.insert(0, order);
-    final msg = '${u.name} (Banjar ${u.banjar}) menyetor ±${Fmt.kg(estimatedKg)} kg untuk ${Fmt.date(pickupDate)}, $timeSlot.';
+    final msg = '${u.name} (${Fmt.banjarLabel(u.banjar)}) menyetor ±${Fmt.kg(estimatedKg)} kg untuk ${Fmt.date(pickupDate)}, $timeSlot.';
     _notifyRole(UserRole.tps, 'Setoran baru ${order.code}', msg, 'order');
     _notifyRole(UserRole.admin, 'Setoran baru ${order.code}', msg, 'order');
     _commit();

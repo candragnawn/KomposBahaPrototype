@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
+import '../../../core/utils/formatters.dart';
 import '../../../core/utils/validators.dart';
 import '../../providers/app_provider.dart';
 import '../../widgets/common/custom_button.dart';
@@ -118,7 +119,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         label: 'Banjar',
                         value: _banjar,
                         options: banjars,
-                        labelOf: (b) => b,
+                        labelOf: Fmt.banjarLabel,
                         icon: Icons.location_city_rounded,
                         hint: 'Pilih banjar',
                         errorText: _banjarError,

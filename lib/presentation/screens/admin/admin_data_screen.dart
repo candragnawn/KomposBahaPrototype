@@ -17,7 +17,7 @@ class AdminDataScreen extends StatelessWidget {
     final ok = await showConfirmDialog(
       context,
       title: 'Isi data contoh?',
-      message: 'Menambahkan 5 warga contoh beserta riwayat setoran, poin, pengaduan, dan penukaran. '
+      message: 'Menambahkan 7 warga contoh (mewakili 7 Banjar Dinas) beserta riwayat setoran, poin, pengaduan, dan penukaran. '
           'Cocok untuk latihan atau presentasi. Data asli tidak dihapus.',
       confirmLabel: 'Ya, isi data contoh',
       icon: Icons.science_rounded,

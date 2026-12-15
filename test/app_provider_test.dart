@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kompos_baha/core/utils/formatters.dart';
 import 'package:kompos_baha/data/models/order_model.dart';
 import 'package:kompos_baha/data/models/reward_model.dart';
+import 'package:kompos_baha/data/models/settings_model.dart';
 import 'package:kompos_baha/data/models/user_model.dart';
 import 'package:kompos_baha/data/seed/seed_data.dart';
 import 'package:kompos_baha/data/services/database_service.dart';
@@ -38,7 +39,7 @@ void main() {
 
     // 1. Warga daftar
     expect(
-      await app.register(name: 'Ni Made Tes', phone: '0812 9999 0001', pin: '112233', banjar: 'Baha Kelod', address: 'Jl. Tes 1'),
+      await app.register(name: 'Ni Made Tes', phone: '0812 9999 0001', pin: '112233', banjar: 'Pengabetan', address: 'Jl. Tes 1'),
       isNull,
     );
     final warga = app.currentUser!;
@@ -124,7 +125,7 @@ void main() {
     await app.login(DefaultAccounts.adminPhone, DefaultAccounts.pin);
     expect(app.updateSettings(app.settings.copyWith(dailyQuotaKg: 10)), isNull);
     await app.logout();
-    await app.register(name: 'Warga Kuota', phone: '081277770000', pin: '123123', banjar: 'Baha Kaja', address: 'Jl. A');
+    await app.register(name: 'Warga Kuota', phone: '081277770000', pin: '123123', banjar: 'Busana Kaja', address: 'Jl. A');
     final date = app.availablePickupDates().first;
     final r = app.createOrder(
       estimatedKg: 12,
@@ -151,5 +152,133 @@ void main() {
     expect(app.currentUser!.points, before - reward.price);
     expect(app.cancelRedemption(red.id), isNull);
     expect(app.currentUser!.points, before);
+  });
+
+  test('Fmt.banjarLabel memformat nama banjar tanpa duplikasi', () {
+    expect(Fmt.banjarLabel('Pengabetan'), 'Banjar Pengabetan');
+    expect(Fmt.banjarLabel('Banjar Pengabetan'), 'Banjar Pengabetan');
+    expect(Fmt.banjarLabel('Kantor Desa'), 'Kantor Desa');
+    expect(Fmt.banjarLabel('TPS 3R Desa Baha'), 'TPS 3R Desa Baha');
+    expect(Fmt.banjarLabel(''), '');
+  });
+
+  test('7 Banjar Dinas Desa Baha & katalog sembako/kebutuhan rumah tangga', () async {
+    final app = await _fresh();
+    expect(app.settings.banjarList, AppSettings.defaultBanjars);
+    expect(app.settings.banjarList.length, 7);
+    expect(app.banjarRecap(DateTime.now()).length, 7);
+
+    expect(Reward.categories, ['sembako', 'rumah_tangga', 'lainnya']);
+    expect(app.rewards.isNotEmpty, isTrue);
+    expect(
+      app.rewards.every((r) => r.category == 'sembako' || r.category == 'rumah_tangga'),
+      isTrue,
+    );
+
+    await app.login(DefaultAccounts.adminPhone, DefaultAccounts.pin);
+    expect(app.loadDemoData(), 7);
+    final demoWarga = app.users.where((u) => u.role == UserRole.warga).toList();
+    expect(demoWarga.length, 7);
+    expect(demoWarga.map((u) => u.banjar).toSet(), AppSettings.defaultBanjars.toSet());
+    expect(demoWarga.every((u) => u.points >= 0), isTrue);
+  });
+
+  test('Migrasi data lokal versi 1 ke versi 2 menjaga riwayat penukaran', () async {
+    final db = MemoryDatabaseService();
+    final now = DateTime.now();
+    await db.save({
+      'version': 1,
+      'users': [
+        AppUser(
+          id: 'u-admin',
+          name: 'Admin Desa Baha',
+          phone: DefaultAccounts.adminPhone,
+          pinHash: 'hash',
+          role: UserRole.admin,
+          banjar: 'Kantor Desa',
+          createdAt: now,
+        ).toJson(),
+        AppUser(
+          id: 'u-driver',
+          name: 'Driver Lama',
+          phone: DefaultAccounts.driver1Phone,
+          pinHash: 'hash',
+          role: UserRole.driver,
+          banjar: 'Baha Kelod',
+          createdAt: now,
+        ).toJson(),
+        AppUser(
+          id: 'u-warga',
+          name: 'Warga Lama',
+          phone: '081288887777',
+          pinHash: 'hash',
+          role: UserRole.warga,
+          banjar: 'Baha Kaja',
+          createdAt: now,
+        ).toJson(),
+      ],
+      'orders': [
+        PickupOrder(
+          id: 'o-1',
+          code: 'KB-0100',
+          wargaId: 'u-warga',
+          wargaName: 'Warga Lama',
+          wargaPhone: '081288887777',
+          banjar: 'Munggu Baha',
+          address: 'Jl. Tes',
+          estimatedKg: 10,
+          pickupDate: now,
+          timeSlot: '08.00 - 10.00',
+          createdAt: now,
+          updatedAt: now,
+        ).toJson(),
+      ],
+      'rewards': [
+        Reward(id: 'r-bibit-used', name: 'Bibit cabai (5 pohon)', price: 200, stock: 5, category: 'bibit', createdAt: now).toJson(),
+        Reward(id: 'r-alat-unused', name: 'Sekop kebun', price: 450, stock: 4, category: 'alat', createdAt: now).toJson(),
+        Reward(id: 'r-beras', name: 'Beras lokal 5 kg', price: 600, stock: 5, category: 'sembako', createdAt: now).toJson(),
+      ],
+      'redemptions': [
+        Redemption(
+          id: 'red-1',
+          code: 'TKR-1234',
+          wargaId: 'u-warga',
+          wargaName: 'Warga Lama',
+          rewardId: 'r-bibit-used',
+          rewardName: 'Bibit cabai (5 pohon)',
+          price: 200,
+          status: RedemptionStatus.diambil,
+          createdAt: now,
+          expiresAt: now.add(const Duration(days: 7)),
+        ).toJson(),
+      ],
+      'ledger': [],
+      'complaints': [],
+      'notifications': [],
+      'announcements': [],
+      'settings': const AppSettings(
+        banjarList: ['Baha Kaja', 'Baha Tengah', 'Baha Kelod', 'Munggu Baha'],
+      ).toJson(),
+    });
+
+    final app = await _fresh(db);
+    expect(app.settings.banjarList, AppSettings.defaultBanjars);
+    expect(app.userById('u-driver')!.banjar, 'Busana Kelod');
+    expect(app.userById('u-warga')!.banjar, 'Busana Kaja');
+    expect(app.orderById('o-1')!.banjar, 'Pengabetan');
+
+    // Hadiah bibit yang pernah ditukar tetap ada tapi nonaktif; sekop yang belum ditukar dihapus.
+    final usedBibit = app.rewardById('r-bibit-used');
+    expect(usedBibit, isNotNull);
+    expect(usedBibit!.isActive, isFalse);
+    expect(app.rewardById('r-alat-unused'), isNull);
+
+    // Hadiah sembako & rumah tangga baru ditambahkan tanpa menduplikasi Beras.
+    expect(app.rewards.where((r) => r.name.toLowerCase() == 'beras lokal 5 kg').length, 1);
+    expect(app.activeRewards.any((r) => r.category == 'rumah_tangga'), isTrue);
+    expect(app.activeRewards.any((r) => r.name == 'Minyak goreng 1 liter'), isTrue);
+
+    final saved = await db.load();
+    expect(saved!['version'], 2);
   });
 }

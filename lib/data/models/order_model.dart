@@ -216,6 +216,7 @@ class PickupOrder {
   int get totalPoints => pointsEarned + bonusPoints;
 
   PickupOrder copyWith({
+    String? banjar,
     String? notes,
     String? address,
     String? driverId,
@@ -243,7 +244,7 @@ class PickupOrder {
       wargaId: wargaId,
       wargaName: wargaName,
       wargaPhone: wargaPhone,
-      banjar: banjar,
+      banjar: banjar ?? this.banjar,
       address: address ?? this.address,
       estimatedKg: estimatedKg,
       pickupDate: pickupDate ?? this.pickupDate,

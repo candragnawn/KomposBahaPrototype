@@ -4,7 +4,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../widgets/common/kb_image.dart';
 
-/// Header bergambar untuk layar Masuk/Daftar (pola CulTask _HeroHeader).
+/// Header bersih untuk layar Masuk/Daftar — tanpa blok gradien raksasa & sudut 36px.
 class AuthHeroHeader extends StatelessWidget {
   final String subtitle;
   final bool showBack;
@@ -13,95 +13,72 @@ class AuthHeroHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final top = MediaQuery.of(context).padding.top;
-    return SizedBox(
-      height: 250 + top,
-      child: ClipRRect(
-        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(36)),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            KbImage(
-              AppAssets.bg3,
-              fallback: Container(decoration: const BoxDecoration(gradient: AppColors.primaryGradient)),
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.fromLTRB(20, top + 16, 20, 20),
+      decoration: const BoxDecoration(
+        color: AppColors.white,
+        border: Border(bottom: BorderSide(color: AppColors.border, width: 1)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (showBack) ...[
+            GestureDetector(
+              onTap: () => Navigator.of(context).maybePop(),
+              behavior: HitTestBehavior.opaque,
+              child: Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: AppColors.surface,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: AppColors.border),
+                ),
+                child: const Icon(Icons.arrow_back_ios_new_rounded, size: 17, color: AppColors.dark),
+              ),
             ),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    AppColors.primaryDeep.withValues(alpha: 0.75),
-                    AppColors.primaryDark.withValues(alpha: 0.45),
+            const SizedBox(height: 16),
+          ],
+          Row(
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                padding: const EdgeInsets.all(6),
+                decoration: BoxDecoration(
+                  color: AppColors.primarySurface,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AppColors.primaryBorder),
+                ),
+                child: const KbImage(
+                  AppAssets.logo,
+                  fit: BoxFit.contain,
+                  fallback: Icon(Icons.eco_rounded, color: AppColors.primary, size: 28),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Kompos Baha',
+                      style: AppTypography.displaySmall.copyWith(color: AppColors.primaryDark),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle,
+                      style: AppTypography.bodySmall,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ],
                 ),
               ),
-            ),
-            Positioned(
-              top: -30,
-              right: -30,
-              child: Container(
-                width: 140,
-                height: 140,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(color: AppColors.gold.withValues(alpha: 0.5), width: 3),
-                ),
-              ),
-            ),
-            if (showBack)
-              Positioned(
-                top: top + 12,
-                left: 16,
-                child: GestureDetector(
-                  onTap: () => Navigator.of(context).maybePop(),
-                  child: Container(
-                    width: 48,
-                    height: 48,
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white),
-                  ),
-                ),
-              ),
-            Padding(
-              padding: EdgeInsets.fromLTRB(28, top + 28, 28, 28),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Container(
-                    width: 72,
-                    height: 72,
-                    padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(20),
-                      boxShadow: [
-                        BoxShadow(color: Colors.black.withValues(alpha: 0.2), blurRadius: 12, offset: const Offset(0, 4)),
-                      ],
-                    ),
-                    child: const KbImage(
-                      AppAssets.logo,
-                      fit: BoxFit.contain,
-                      fallback: Icon(Icons.eco_rounded, color: AppColors.primary, size: 40),
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  Text(
-                    'GOBAHA',
-                    style: AppTypography.displayMedium.copyWith(color: Colors.white, letterSpacing: 1.5, fontWeight: FontWeight.w900),
-                  ),
-                  Text(
-                    subtitle,
-                    style: AppTypography.bodyMedium.copyWith(color: Colors.white.withValues(alpha: 0.9)),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+            ],
+          ),
+        ],
       ),
     );
   }

@@ -118,7 +118,7 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(r.label, style: AppTypography.titleSmall),
+                              Text(Fmt.banjarLabel(r.label), style: AppTypography.titleSmall),
                               Text('${r.count} setoran · ${r.sublabel} · ${Fmt.number(r.points)} poin', style: AppTypography.bodySmall),
                             ],
                           ),

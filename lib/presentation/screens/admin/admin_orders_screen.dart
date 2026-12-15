@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
+import '../../../core/utils/formatters.dart';
 import '../../../data/models/order_model.dart';
 import '../../providers/app_provider.dart';
 import '../../widgets/common/kb_app_bar.dart';
@@ -48,10 +49,12 @@ class _AdminOrdersScreenState extends State<AdminOrdersScreen> {
 
     final q = _search.text.trim().toLowerCase();
     final statuses = _statusFilters[_status].$2;
+    final activeBanjar =
+        (_banjar == 'Semua banjar' || app.settings.banjarList.contains(_banjar)) ? _banjar : 'Semua banjar';
     final all = [...app.orders]..sort((a, b) => b.createdAt.compareTo(a.createdAt));
     final filtered = all.where((o) {
       if (statuses != null && !statuses.contains(o.status)) return false;
-      if (_banjar != 'Semua banjar' && o.banjar != _banjar) return false;
+      if (activeBanjar != 'Semua banjar' && o.banjar != activeBanjar) return false;
       if (q.isNotEmpty &&
           !o.code.toLowerCase().contains(q) &&
           !o.wargaName.toLowerCase().contains(q) &&
@@ -107,9 +110,9 @@ class _AdminOrdersScreenState extends State<AdminOrdersScreen> {
                   const SizedBox(height: 12),
                   KbSelectField<String>(
                     label: 'Banjar',
-                    value: _banjar,
+                    value: activeBanjar,
                     options: ['Semua banjar', ...app.settings.banjarList],
-                    labelOf: (b) => b,
+                    labelOf: (b) => b == 'Semua banjar' ? b : Fmt.banjarLabel(b),
                     icon: Icons.location_city_rounded,
                     onChanged: (v) => setState(() => _banjar = v),
                   ),

@@ -2,75 +2,48 @@ import 'package:flutter/material.dart';
 import '../constants/app_colors.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// KOMPOS BAHA Card Theme (pola sama dengan CulTask AppCardTheme)
-// Palet: Hijau daun (#5C6A40) + Emas (#D8B43C) + Tanah (#50412A)
+// KOMPOS BAHA Card Theme — 100% flat & tajam dengan border 1px (tanpa blur)
 // ─────────────────────────────────────────────────────────────────────────────
 
 class AppCardTheme {
   AppCardTheme._();
 
-  static const double radiusSmall = 12.0;
-  static const double radiusMedium = 18.0;
-  static const double radiusLarge = 22.0;
-  static const double radiusXL = 26.0;
+  static const double radiusSmall = 6.0;
+  static const double radiusMedium = 10.0;
+  static const double radiusLarge = 12.0;
+  static const double radiusXL = 14.0;
 
-  /// Kartu standar — putih, shadow hijau halus.
+  /// Kartu standar — putih murni, border 1px tajam, tanpa shadow blur.
   static BoxDecoration card() => BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(radiusMedium),
-        border: Border.all(color: AppColors.border),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x0F3E4D2F),
-            blurRadius: 14,
-            offset: Offset(0, 4),
-          ),
-        ],
+        border: Border.all(color: AppColors.border, width: 1),
       );
 
-  /// Kartu dengan warna latar lembut.
+  /// Kartu dengan warna latar lembut tanpa shadow.
   static BoxDecoration tinted({required Color color, Color? borderColor}) => BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(radiusMedium),
-        border: Border.all(color: borderColor ?? AppColors.primaryBorder),
+        border: Border.all(color: borderColor ?? AppColors.border, width: 1),
       );
 
-  /// Kartu hero — gradient hijau dengan shadow kuat.
+  /// Kartu hero — hijau gelap tegas tanpa blur berlebihan.
   static BoxDecoration heroCard() => BoxDecoration(
-        gradient: AppColors.primaryGradient,
-        borderRadius: BorderRadius.circular(radiusXL),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x403E4D2F),
-            blurRadius: 20,
-            offset: Offset(0, 8),
-          ),
-        ],
-      );
-
-  /// Kartu emas — untuk poin & hadiah.
-  static BoxDecoration goldCard() => BoxDecoration(
-        gradient: AppColors.goldGradient,
+        color: AppColors.primaryDark,
         borderRadius: BorderRadius.circular(radiusLarge),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x40D8B43C),
-            blurRadius: 16,
-            offset: Offset(0, 6),
-          ),
-        ],
       );
 
-  /// Kartu statistik ringkasan.
+  /// Kartu emas — untuk saldo poin & hadiah (datar, border tipis).
+  static BoxDecoration goldCard() => BoxDecoration(
+        color: AppColors.goldLight,
+        borderRadius: BorderRadius.circular(radiusLarge),
+        border: Border.all(color: AppColors.gold.withValues(alpha: 0.4), width: 1),
+      );
+
+  /// Kartu statistik ringkasan — bersih dengan border tipis 1px.
   static BoxDecoration statsCard() => BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(radiusMedium),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 14,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        border: Border.all(color: AppColors.border, width: 1),
       );
 }

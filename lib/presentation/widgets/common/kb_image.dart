@@ -86,7 +86,7 @@ class KbFileImage extends StatelessWidget {
   }
 }
 
-/// Avatar kotak membulat ala CulTask, dengan inisial sebagai cadangan.
+/// Avatar bulat bersih tanpa shadow blur (ala blu).
 class KbAvatar extends StatelessWidget {
   final String name;
   final double size;
@@ -96,7 +96,7 @@ class KbAvatar extends StatelessWidget {
   const KbAvatar({
     super.key,
     required this.name,
-    this.size = 46,
+    this.size = 42,
     this.color = AppColors.primary,
     this.assetPath,
   });
@@ -110,27 +110,15 @@ class KbAvatar extends StatelessWidget {
         Fmt.initials(name),
         style: TextStyle(
           color: Colors.white,
-          fontWeight: FontWeight.w800,
+          fontWeight: FontWeight.w600,
           fontSize: size * 0.36,
         ),
       ),
     );
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(size * 0.3),
-        border: Border.all(color: color.withValues(alpha: 0.3), width: 2),
-        boxShadow: [
-          BoxShadow(
-            color: color.withValues(alpha: 0.15),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(size * 0.3 - 2),
+    return ClipOval(
+      child: SizedBox(
+        width: size,
+        height: size,
         child: assetPath == null ? initials : KbImage(assetPath!, fallback: initials),
       ),
     );

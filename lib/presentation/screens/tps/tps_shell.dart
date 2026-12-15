@@ -5,6 +5,7 @@ import '../../../core/utils/formatters.dart';
 import '../../../data/models/order_model.dart';
 import '../../providers/app_provider.dart';
 import '../../widgets/common/kb_bottom_nav.dart';
+import '../../widgets/common/kb_icons.dart';
 import '../../widgets/common/kb_widgets.dart';
 import '../admin/settings_screens.dart';
 import '../common/profile_screen.dart';
@@ -28,15 +29,31 @@ class TpsShell extends StatelessWidget {
     });
     return RoleShell(
       items: [
-        KbNavItem(activeIcon: Icons.scale_rounded, inactiveIcon: Icons.scale_outlined, label: 'Timbang', badge: counts.$2),
+        KbNavItem(
+          activeIcon: Icons.scale_rounded,
+          inactiveIcon: Icons.scale_outlined,
+          label: 'Timbang',
+          badge: counts.$2,
+        ),
         KbNavItem(
           activeIcon: Icons.assignment_ind_rounded,
           inactiveIcon: Icons.assignment_ind_outlined,
+          svgIcon: KbIconType.truck,
           label: 'Penugasan',
           badge: counts.$1,
         ),
-        const KbNavItem(activeIcon: Icons.bar_chart_rounded, inactiveIcon: Icons.bar_chart_outlined, label: 'Rekap'),
-        const KbNavItem(activeIcon: Icons.person_rounded, inactiveIcon: Icons.person_outline_rounded, label: 'Profil'),
+        const KbNavItem(
+          activeIcon: Icons.bar_chart_rounded,
+          inactiveIcon: Icons.bar_chart_outlined,
+          svgIcon: KbIconType.history,
+          label: 'Rekap',
+        ),
+        const KbNavItem(
+          activeIcon: Icons.person_rounded,
+          inactiveIcon: Icons.person_outline_rounded,
+          svgIcon: KbIconType.user,
+          label: 'Profil',
+        ),
       ],
       pages: const [TpsHomeScreen(), TpsAssignScreen(), TpsRecapScreen(), _TpsProfile()],
     );

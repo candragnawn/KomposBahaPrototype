@@ -53,41 +53,26 @@ class TpsHomeScreen extends StatelessWidget {
         SliverToBoxAdapter(
           child: KbResponsive(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: StatCard(
-                          icon: Icons.scale_rounded,
-                          iconColor: AppColors.soil,
-                          iconBg: AppColors.soilLight,
-                          value: '${toVerify.length}',
-                          label: 'Perlu ditimbang',
-                        ),
+                  KbMetricStrip(
+                    items: [
+                      KbMetricItem(
+                        value: '${toVerify.length}',
+                        label: 'Perlu ditimbang',
+                        valueColor: toVerify.isNotEmpty ? AppColors.primary : null,
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: StatCard(
-                          icon: Icons.eco_rounded,
-                          iconColor: AppColors.primary,
-                          iconBg: AppColors.primarySurface,
-                          value: '${Fmt.kg(kgToday)} kg',
-                          label: 'Diterima hari ini',
-                        ),
+                      KbMetricItem(
+                        value: '${Fmt.kg(kgToday)} kg',
+                        label: 'Diterima hari ini',
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: StatCard(
-                          icon: Icons.hourglass_top_rounded,
-                          iconColor: AppColors.warning,
-                          iconBg: AppColors.warningLight,
-                          value: '$waiting',
-                          label: 'Belum ada driver',
-                          onTap: () => ShellScope.maybeOf(context)?.goTo(1),
-                        ),
+                      KbMetricItem(
+                        value: '$waiting',
+                        label: 'Belum ada driver',
+                        valueColor: waiting > 0 ? AppColors.warning : null,
+                        onTap: () => ShellScope.maybeOf(context)?.goTo(1),
                       ),
                     ],
                   ),

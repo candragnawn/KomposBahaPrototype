@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
+import '../../../core/theme/card_theme.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/utils/validators.dart';
 import '../../../data/models/user_model.dart';
@@ -54,7 +55,7 @@ class ProfileScreen extends StatelessWidget {
         SliverToBoxAdapter(
           child: KbResponsive(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -221,131 +222,89 @@ class _ProfileHeaderCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
-        boxShadow: [
-          BoxShadow(color: AppColors.primary.withValues(alpha: 0.3), blurRadius: 20, offset: const Offset(0, 8)),
-        ],
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Stack(
+      padding: const EdgeInsets.all(16),
+      decoration: AppCardTheme.card(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Positioned.fill(
-            child: KbImage(
-              AppAssets.bg3,
-              fallback: Container(decoration: const BoxDecoration(gradient: AppColors.primaryGradient)),
-            ),
-          ),
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    AppColors.primaryDeep.withValues(alpha: 0.9),
-                    AppColors.primary.withValues(alpha: 0.8),
+          Row(
+            children: [
+              KbAvatar(name: user.name, size: 56, color: AppColors.primary, assetPath: AppAssets.avatar),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(user.name, style: AppTypography.titleLarge),
+                    const SizedBox(height: 2),
+                    Text(Fmt.phone(user.phone), style: AppTypography.bodySmall),
+                    const SizedBox(height: 6),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                      decoration: BoxDecoration(
+                        color: AppColors.primarySurface,
+                        borderRadius: BorderRadius.circular(6),
+                        border: Border.all(color: AppColors.primaryBorder),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(user.role.icon, size: 13, color: AppColors.primaryDark),
+                          const SizedBox(width: 5),
+                          Flexible(
+                            child: Text(
+                              user.banjar.isEmpty ? user.role.label : '${user.role.label} · ${user.banjar}',
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTypography.labelSmall.copyWith(color: AppColors.primaryDark),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ],
                 ),
               ),
-            ),
+            ],
           ),
-          Positioned(
-            top: -24,
-            right: -24,
-            child: Container(
-              width: 110,
-              height: 110,
+          if (stats.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            Container(
+              padding: const EdgeInsets.symmetric(vertical: 12),
               decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: AppColors.gold.withValues(alpha: 0.6), width: 3),
+                color: AppColors.primarySurface,
+                borderRadius: BorderRadius.circular(10),
               ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(24),
-                        border: Border.all(color: Colors.white, width: 3),
-                      ),
-                      child: KbAvatar(name: user.name, size: 76, color: AppColors.gold, assetPath: AppAssets.avatar),
-                    ),
-                    const SizedBox(width: 16),
+              child: Row(
+                children: [
+                  for (int i = 0; i < stats.length; i++) ...[
+                    if (i > 0) Container(width: 1, height: 28, color: AppColors.primaryBorder),
                     Expanded(
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(user.name, style: AppTypography.titleLarge.copyWith(color: Colors.white)),
-                          const SizedBox(height: 2),
-                          Text(Fmt.phone(user.phone), style: AppTypography.bodyMedium.copyWith(color: Colors.white70)),
-                          const SizedBox(height: 8),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                            decoration: BoxDecoration(color: AppColors.gold, borderRadius: BorderRadius.circular(99)),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(user.role.icon, size: 16, color: AppColors.dark),
-                                const SizedBox(width: 6),
-                                Flexible(
-                                  child: Text(
-                                    user.banjar.isEmpty ? user.role.label : '${user.role.label} · ${user.banjar}',
-                                    overflow: TextOverflow.ellipsis,
-                                    style: AppTypography.labelMedium.copyWith(color: AppColors.dark),
-                                  ),
-                                ),
-                              ],
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              stats[i].value,
+                              style: AppTypography.titleMedium.copyWith(
+                                color: AppColors.primaryDark,
+                                fontFeatures: const [FontFeature.tabularFigures()],
+                              ),
                             ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            stats[i].label,
+                            textAlign: TextAlign.center,
+                            style: AppTypography.bodySmall,
                           ),
                         ],
                       ),
                     ),
                   ],
-                ),
-                if (stats.isNotEmpty) ...[
-                  const SizedBox(height: 18),
-                  Container(
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Row(
-                      children: [
-                        for (int i = 0; i < stats.length; i++) ...[
-                          if (i > 0) Container(width: 1, height: 36, color: Colors.white24),
-                          Expanded(
-                            child: Column(
-                              children: [
-                                FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(
-                                    stats[i].value,
-                                    style: AppTypography.titleLarge.copyWith(color: Colors.white),
-                                  ),
-                                ),
-                                Text(
-                                  stats[i].label,
-                                  textAlign: TextAlign.center,
-                                  style: AppTypography.bodySmall.copyWith(color: Colors.white70),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
                 ],
-              ],
+              ),
             ),
-          ),
+          ],
         ],
       ),
     );
@@ -441,7 +400,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 label: 'Banjar',
                 value: _banjar,
                 options: banjars,
-                labelOf: (b) => b,
+                labelOf: Fmt.banjarLabel,
                 icon: Icons.location_city_rounded,
                 onChanged: (v) => setState(() => _banjar = v),
               ),

@@ -11,6 +11,7 @@ import '../../providers/app_provider.dart';
 import '../../widgets/common/custom_button.dart';
 import '../../widgets/common/kb_app_bar.dart';
 import '../../widgets/common/kb_widgets.dart';
+import '../../widgets/order/reward_widgets.dart';
 
 // ─── Katalog hadiah ─────────────────────────────────────────────────────────
 
@@ -46,12 +47,7 @@ class AdminRewardsScreen extends StatelessWidget {
                 color: r.isActive ? null : AppColors.sageLight,
                 child: Row(
                   children: [
-                    Container(
-                      width: 56,
-                      height: 56,
-                      decoration: BoxDecoration(color: r.toneLight, borderRadius: BorderRadius.circular(16)),
-                      child: Icon(r.icon, color: r.tone, size: 30),
-                    ),
+                    RewardThumbnail(reward: r, size: 56, radius: 14),
                     const SizedBox(width: 14),
                     Expanded(
                       child: Column(
@@ -102,7 +98,8 @@ class _RewardFormScreenState extends State<RewardFormScreen> {
   late final TextEditingController _desc = TextEditingController(text: widget.reward?.description ?? '');
   late final TextEditingController _price = TextEditingController(text: widget.reward?.price.toString() ?? '');
   late final TextEditingController _stock = TextEditingController(text: widget.reward?.stock.toString() ?? '');
-  late String _category = widget.reward?.category ?? 'bibit';
+  late String _category =
+      widget.reward != null && Reward.categories.contains(widget.reward!.category) ? widget.reward!.category : 'sembako';
   late bool _active = widget.reward?.isActive ?? true;
 
   bool get _isEdit => widget.reward != null;
@@ -184,7 +181,7 @@ class _RewardFormScreenState extends State<RewardFormScreen> {
           children: [
             KbTextField(
               label: 'Nama hadiah',
-              hint: 'Contoh: Bibit cabai (5 pohon)',
+              hint: 'Contoh: Minyak goreng 1 liter',
               controller: _name,
               textCapitalization: TextCapitalization.sentences,
               validator: (v) => Validators.required(v, label: 'Nama hadiah'),
@@ -314,6 +311,7 @@ class _AdminRedemptionsScreenState extends State<AdminRedemptionsScreen> {
   }
 
   Widget _card(Redemption r) {
+    final banjar = context.read<AppProvider>().userById(r.wargaId)?.banjar ?? '';
     return KbCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -328,7 +326,10 @@ class _AdminRedemptionsScreenState extends State<AdminRedemptionsScreen> {
           ),
           const SizedBox(height: 6),
           Text(r.rewardName, style: AppTypography.titleMedium),
-          Text('${r.wargaName} · ${Fmt.number(r.price)} poin', style: AppTypography.bodySmall),
+          Text(
+            '${r.wargaName}${banjar.isEmpty ? '' : ' · ${Fmt.banjarLabel(banjar)}'} · ${Fmt.number(r.price)} poin',
+            style: AppTypography.bodySmall,
+          ),
           Text(
             r.status == RedemptionStatus.menunggu
                 ? 'Berlaku sampai ${Fmt.date(r.expiresAt)}'

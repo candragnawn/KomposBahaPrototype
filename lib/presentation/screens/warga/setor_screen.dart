@@ -97,10 +97,10 @@ class _SetorScreenState extends State<SetorScreen> {
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
         icon: Container(
-          width: 84,
-          height: 84,
+          width: 56,
+          height: 56,
           decoration: const BoxDecoration(color: AppColors.successLight, shape: BoxShape.circle),
-          child: const Icon(Icons.check_rounded, color: AppColors.success, size: 52),
+          child: const Icon(Icons.check_rounded, color: AppColors.success, size: 32),
         ),
         title: const Text('Setoran terkirim!', textAlign: TextAlign.center),
         content: Column(
@@ -109,9 +109,13 @@ class _SetorScreenState extends State<SetorScreen> {
             const Text('Kode setoran Anda:', textAlign: TextAlign.center),
             const SizedBox(height: 8),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-              decoration: BoxDecoration(color: AppColors.primarySurface, borderRadius: BorderRadius.circular(14)),
-              child: Text(order.code, style: AppTypography.displayMedium.copyWith(color: AppColors.primaryDark, letterSpacing: 2)),
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+              decoration: BoxDecoration(
+                color: AppColors.primarySurface,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: AppColors.primaryBorder),
+              ),
+              child: Text(order.code, style: AppTypography.displaySmall.copyWith(color: AppColors.primaryDark, letterSpacing: 2)),
             ),
             const SizedBox(height: 12),
             const Text(
@@ -156,23 +160,26 @@ class _SetorScreenState extends State<SetorScreen> {
 
   Widget _stepTitle(int n, String title, {String? subtitle}) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12, top: 8),
+      padding: const EdgeInsets.only(bottom: 8, top: 4),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            width: 36,
-            height: 36,
+            width: 22,
+            height: 22,
             alignment: Alignment.center,
-            decoration: const BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
-            child: Text('$n', style: AppTypography.titleMedium.copyWith(color: Colors.white)),
+            decoration: BoxDecoration(
+              color: AppColors.primary,
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Text('$n', style: AppTypography.labelSmall.copyWith(color: Colors.white, fontSize: 11)),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 8),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: AppTypography.titleMedium),
+                Text(title, style: AppTypography.titleSmall),
                 if (subtitle != null) Text(subtitle, style: AppTypography.bodySmall),
               ],
             ),
@@ -210,41 +217,50 @@ class _SetorScreenState extends State<SetorScreen> {
         const SizedBox(height: 16),
       ],
       KbCard(
-        color: AppColors.goldLight,
-        borderColor: AppColors.gold.withValues(alpha: 0.5),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const GuideScreen())),
         child: Row(
           children: [
-            const Icon(Icons.tips_and_updates_rounded, color: AppColors.goldDark, size: 30),
-            const SizedBox(width: 12),
+            Container(
+              width: 30,
+              height: 30,
+              decoration: BoxDecoration(
+                color: AppColors.primarySurface,
+                borderRadius: BorderRadius.circular(7),
+              ),
+              child: const Icon(Icons.info_outline_rounded, color: AppColors.primary, size: 17),
+            ),
+            const SizedBox(width: 10),
             Expanded(
               child: Text(
-                'Kompos diterima jika: sudah matang, tidak becek, dan tidak bercampur plastik. Ketuk untuk panduan.',
-                style: AppTypography.bodyMedium,
+                'Kompos diterima jika sudah matang, tidak becek, dan bebas plastik.',
+                style: AppTypography.bodySmall.copyWith(color: AppColors.dark),
               ),
             ),
+            const SizedBox(width: 4),
+            const Icon(Icons.chevron_right_rounded, color: AppColors.mutedLight, size: 18),
           ],
         ),
       ),
-      const SizedBox(height: 20),
+      const SizedBox(height: 14),
 
       _stepTitle(1, 'Perkiraan berat kompos', subtitle: 'Tidak perlu tepat, nanti ditimbang di TPS 3R'),
       WeightStepper(value: _kg, onChanged: (v) => setState(() => _kg = v)),
-      const SizedBox(height: 8),
+      const SizedBox(height: 6),
       Text(
         'Perkiraan poin: ±${Fmt.number(base + bonus)} poin (jika kualitas Baik)',
         textAlign: TextAlign.center,
-        style: AppTypography.labelLarge,
+        style: AppTypography.labelMedium,
       ),
-      const SizedBox(height: 20),
+      const SizedBox(height: 14),
 
       _stepTitle(2, 'Tanggal penjemputan', subtitle: 'Pilih hari. Angka hijau = sisa kuota TPS 3R'),
       SizedBox(
-        height: 128,
+        height: 64,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
           itemCount: dates.length,
-          separatorBuilder: (_, _) => const SizedBox(width: 10),
+          separatorBuilder: (_, _) => const SizedBox(width: 6),
           itemBuilder: (_, i) {
             final d = dates[i];
             final remaining = app.quotaRemaining(d);
@@ -257,15 +273,15 @@ class _SetorScreenState extends State<SetorScreen> {
                     error: true,
                   ),
               child: AnimatedContainer(
-                duration: const Duration(milliseconds: 180),
-                width: 96,
-                padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+                duration: const Duration(milliseconds: 160),
+                width: 64,
+                padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
                 decoration: BoxDecoration(
                   color: !enough ? AppColors.sageLight : (sel ? AppColors.primary : AppColors.white),
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(8),
                   border: Border.all(
                     color: sel ? AppColors.primary : (_submitted && _date == null ? AppColors.error : AppColors.border),
-                    width: 1.5,
+                    width: sel ? 1.5 : 1,
                   ),
                 ),
                 child: Column(
@@ -273,16 +289,29 @@ class _SetorScreenState extends State<SetorScreen> {
                   children: [
                     Text(
                       i == 0 && Fmt.sameDay(d, DateTime.now()) ? 'Hari ini' : Fmt.dayName(d),
-                      style: AppTypography.labelMedium.copyWith(color: sel ? Colors.white : AppColors.muted),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.labelSmall.copyWith(
+                        fontSize: 10,
+                        color: sel ? Colors.white.withValues(alpha: 0.9) : AppColors.muted,
+                      ),
                     ),
+                    const SizedBox(height: 1),
                     Text(
                       '${d.day}',
-                      style: AppTypography.displaySmall.copyWith(color: sel ? Colors.white : (enough ? AppColors.dark : AppColors.mutedLight)),
+                      style: AppTypography.titleMedium.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: sel ? Colors.white : (enough ? AppColors.dark : AppColors.mutedLight),
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
                     ),
+                    const SizedBox(height: 1),
                     Text(
-                      enough ? 'sisa ${Fmt.kg(remaining)}kg' : 'Penuh',
+                      enough ? '${Fmt.kg(remaining)} kg' : 'Penuh',
+                      maxLines: 1,
                       style: AppTypography.labelSmall.copyWith(
-                        color: sel ? AppColors.goldLight : (enough ? AppColors.success : AppColors.error),
+                        fontSize: 9.5,
+                        color: sel ? Colors.white.withValues(alpha: 0.85) : (enough ? AppColors.primary : AppColors.error),
                       ),
                     ),
                   ],
@@ -294,12 +323,12 @@ class _SetorScreenState extends State<SetorScreen> {
       ),
       if (_submitted && _date == null)
         Padding(
-          padding: const EdgeInsets.only(top: 6),
+          padding: const EdgeInsets.only(top: 4),
           child: Text('Pilih tanggal penjemputan', style: AppTypography.bodySmall.copyWith(color: AppColors.error)),
         ),
-      const SizedBox(height: 16),
+      const SizedBox(height: 12),
       Text('Jam penjemputan', style: AppTypography.titleSmall),
-      const SizedBox(height: 8),
+      const SizedBox(height: 6),
       for (final slot in s.timeSlots) ...[
         ChoiceTile(
           label: '$slot WITA',
@@ -307,30 +336,30 @@ class _SetorScreenState extends State<SetorScreen> {
           selected: _slot == slot,
           onTap: () => setState(() => _slot = slot),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 6),
       ],
       if (_submitted && _slot == null)
         Text('Pilih jam penjemputan', style: AppTypography.bodySmall.copyWith(color: AppColors.error)),
-      const SizedBox(height: 20),
+      const SizedBox(height: 14),
 
       _stepTitle(3, 'Alamat penjemputan'),
       TextField(
         controller: _address,
         maxLines: 2,
-        style: AppTypography.bodyLarge,
+        textAlignVertical: TextAlignVertical.top,
+        style: AppTypography.bodyMedium,
         textCapitalization: TextCapitalization.sentences,
         onChanged: (_) {
           if (_submitted) setState(() {});
         },
         decoration: InputDecoration(
-          prefixIcon: const Icon(Icons.home_rounded),
           hintText: 'Nama jalan, nomor rumah, patokan',
           errorText: _addressError,
         ),
       ),
-      const SizedBox(height: 6),
-      Text('Banjar ${u.banjar}', style: AppTypography.bodySmall),
-      const SizedBox(height: 20),
+      const SizedBox(height: 4),
+      Text(Fmt.banjarLabel(u.banjar), style: AppTypography.bodySmall),
+      const SizedBox(height: 14),
 
       _stepTitle(4, 'Foto kompos', subtitle: 'Agar driver & petugas tahu kondisi kompos'),
       PhotoPickerTile(
@@ -345,14 +374,14 @@ class _SetorScreenState extends State<SetorScreen> {
       TextField(
         controller: _notes,
         maxLines: 3,
-        style: AppTypography.bodyLarge,
+        textAlignVertical: TextAlignVertical.top,
+        style: AppTypography.bodyMedium,
         textCapitalization: TextCapitalization.sentences,
         decoration: const InputDecoration(
           hintText: 'Contoh: kompos di karung putih dekat pintu samping',
-          prefixIcon: Icon(Icons.sticky_note_2_rounded),
         ),
       ),
-      const SizedBox(height: 28),
+      const SizedBox(height: 20),
       KbButton(
         label: 'Kirim setoran',
         icon: Icons.send_rounded,
@@ -388,7 +417,7 @@ class _SetorScreenState extends State<SetorScreen> {
         SliverToBoxAdapter(
           child: KbResponsive(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 40),
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 28),
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: _form(app)),
             ),
           ),

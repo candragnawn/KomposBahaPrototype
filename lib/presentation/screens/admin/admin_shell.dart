@@ -7,6 +7,7 @@ import '../../../data/models/reward_model.dart';
 import '../../../data/models/user_model.dart';
 import '../../providers/app_provider.dart';
 import '../../widgets/common/kb_bottom_nav.dart';
+import '../../widgets/common/kb_icons.dart';
 import '../common/profile_screen.dart';
 import '../shell/role_shell.dart';
 import 'admin_dashboard_screen.dart';
@@ -27,16 +28,36 @@ class AdminShell extends StatelessWidget {
     });
     return RoleShell(
       items: [
-        const KbNavItem(activeIcon: Icons.dashboard_rounded, inactiveIcon: Icons.dashboard_outlined, label: 'Beranda'),
+        const KbNavItem(
+          activeIcon: Icons.dashboard_rounded,
+          inactiveIcon: Icons.dashboard_outlined,
+          svgIcon: KbIconType.home,
+          label: 'Beranda',
+        ),
         KbNavItem(
           activeIcon: Icons.receipt_long_rounded,
           inactiveIcon: Icons.receipt_long_outlined,
+          svgIcon: KbIconType.history,
           label: 'Setoran',
           badge: badges.$1,
         ),
-        const KbNavItem(activeIcon: Icons.groups_rounded, inactiveIcon: Icons.groups_outlined, label: 'Pengguna'),
-        KbNavItem(activeIcon: Icons.apps_rounded, inactiveIcon: Icons.apps_outlined, label: 'Kelola', badge: badges.$2),
-        const KbNavItem(activeIcon: Icons.person_rounded, inactiveIcon: Icons.person_outline_rounded, label: 'Profil'),
+        const KbNavItem(
+          activeIcon: Icons.groups_rounded,
+          inactiveIcon: Icons.groups_outlined,
+          label: 'Pengguna',
+        ),
+        KbNavItem(
+          activeIcon: Icons.apps_rounded,
+          inactiveIcon: Icons.apps_outlined,
+          label: 'Kelola',
+          badge: badges.$2,
+        ),
+        const KbNavItem(
+          activeIcon: Icons.person_rounded,
+          inactiveIcon: Icons.person_outline_rounded,
+          svgIcon: KbIconType.user,
+          label: 'Profil',
+        ),
       ],
       pages: const [
         AdminDashboardScreen(),

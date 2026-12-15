@@ -7,7 +7,8 @@ abstract class AppAssets {
   static const String _ill = 'assets/illustrations';
 
   // ─── Brand ─────────────────────────────────────────────────────────────
-  static const String logo = '$_img/logo.png';
+  static const String logo = '$_img/gobaha.png';
+  static const String logoLegacy = '$_img/logo.png';
   static const String avatar = '$_img/avatar.png';
   static const String ai = '$_img/ai.png';
 
@@ -49,4 +50,20 @@ abstract class AppAssets {
   static const String pickupTruck = '$_ill/pickup_truck.svg';
   static const String giftBox = '$_ill/gift_box.svg';
   static const String ledgerCoin = '$_ill/ledger_coin.svg';
+
+  // ─── Aset PNG khusus Kompos Baha (Tahap A & B) ─────────────────────────
+  static const String bannerBonusPoin = '$_img/kompos/banner_bonus_poin.png';
+  static const String bannerPanduanKompos = '$_img/kompos/banner_panduan_kompos.png';
+  static const String bannerTukarHadiah = '$_img/kompos/banner_tukar_hadiah.png';
+  static const String illPickupEmpty = '$_img/kompos/ill_pickup_empty.png';
+  static const String illCoinPoints = '$_img/kompos/ill_coin_points.png';
+  static const String rewardBeras = '$_img/kompos/reward_beras.png';
+  static const String rewardKopi = '$_img/kompos/reward_kopi.png';
+  static const String rewardMinyak = '$_img/kompos/reward_minyak.png';
+  static const String rewardGula = '$_img/kompos/reward_gula.png';
+  static const String rewardTelur = '$_img/kompos/reward_telur.png';
+  static const String rewardSabunCuci = '$_img/kompos/reward_sabun_cuci.png';
+  static const String rewardSabunMandi = '$_img/kompos/reward_sabun_mandi.png';
+  static const String rewardBibit = '$_img/kompos/reward_bibit.png';
+  static const String rewardPupuk = '$_img/kompos/reward_pupuk.png';
 }

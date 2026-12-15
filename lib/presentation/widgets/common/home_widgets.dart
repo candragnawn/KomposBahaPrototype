@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/theme/card_theme.dart';
@@ -381,39 +382,68 @@ class PointsBalanceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(20),
-        decoration: AppCardTheme.goldCard(),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Saldo poin Anda', style: AppTypography.bodyMedium.copyWith(color: AppColors.goldText)),
-                  const SizedBox(height: 4),
-                  Text(
-                    _fmt(points),
-                    style: AppTypography.displayLarge.copyWith(color: AppColors.dark, fontWeight: FontWeight.w900),
+    return Container(
+      decoration: AppCardTheme.card(),
+      padding: const EdgeInsets.all(12),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(8),
+          child: Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: AppColors.primarySurface,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Saldo poin Anda', style: AppTypography.bodySmall),
+                      const SizedBox(height: 2),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.baseline,
+                        textBaseline: TextBaseline.alphabetic,
+                        children: [
+                          Text(
+                            _fmt(points),
+                            style: AppTypography.displayLarge.copyWith(
+                              color: AppColors.dark,
+                              fontFeatures: const [FontFeature.tabularFigures()],
+                            ),
+                          ),
+                          const SizedBox(width: 5),
+                          Text('poin', style: AppTypography.bodySmall),
+                        ],
+                      ),
+                      const SizedBox(height: 2),
+                      Text(caption, style: AppTypography.bodySmall),
+                    ],
                   ),
-                  const SizedBox(height: 2),
-                  Text(caption, style: AppTypography.bodySmall.copyWith(color: AppColors.goldText)),
-                ],
-              ),
+                ),
+                const SizedBox(width: 10),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Container(
+                    width: 48,
+                    height: 48,
+                    color: AppColors.white,
+                    child: const KbImage(
+                      AppAssets.illCoinPoints,
+                      fit: BoxFit.cover,
+                      fallback: Padding(
+                        padding: EdgeInsets.all(8),
+                        child: KbSvg('assets/illustrations/ledger_coin.svg'),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(width: 8),
-            const SizedBox(
-              width: 86,
-              height: 86,
-              child: KbImage(
-                'assets/images/ic_trophy_large.png',
-                fit: BoxFit.contain,
-                fallback: KbSvg('assets/illustrations/ledger_coin.svg'),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );

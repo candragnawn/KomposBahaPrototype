@@ -67,7 +67,7 @@ class SeedData {
           name: 'Kadek Dwi Arta',
           phone: DefaultAccounts.driver1Phone,
           role: UserRole.driver,
-          banjar: 'Baha Kelod',
+          banjar: 'Pengabetan',
           vehicle: 'DK 4821 FI',
           createdAt: now,
         ),
@@ -75,20 +75,22 @@ class SeedData {
           name: 'Komang Adi Putra',
           phone: DefaultAccounts.driver2Phone,
           role: UserRole.driver,
-          banjar: 'Baha Tengah',
+          banjar: 'Busana Kelod',
           vehicle: 'DK 5512 FG',
           createdAt: now,
         ),
       ];
 
   static List<Reward> baseRewards(DateTime now) => [
-        Reward(id: IdGen.id(), name: 'Bibit cabai (5 pohon)', description: 'Bibit cabai rawit siap tanam dari kebun desa.', price: 200, stock: 12, category: 'bibit', createdAt: now),
-        Reward(id: IdGen.id(), name: 'Bibit tomat (5 pohon)', description: 'Bibit tomat sehat, cocok untuk pekarangan.', price: 180, stock: 15, category: 'bibit', createdAt: now),
-        Reward(id: IdGen.id(), name: 'Polybag 10 pcs', description: 'Polybag ukuran 30x30 cm untuk menanam.', price: 150, stock: 20, category: 'pertanian', createdAt: now),
-        Reward(id: IdGen.id(), name: 'Pupuk kompos matang 5 kg', description: 'Kompos olahan TPS 3R Desa Baha.', price: 120, stock: 30, category: 'pertanian', createdAt: now),
-        Reward(id: IdGen.id(), name: 'Beras lokal 5 kg', description: 'Beras dari petani Desa Baha.', price: 600, stock: 5, category: 'sembako', createdAt: now),
-        Reward(id: IdGen.id(), name: 'Kopi Baha 250 g', description: 'Kopi bubuk produksi UMKM desa.', price: 350, stock: 8, category: 'sembako', createdAt: now),
-        Reward(id: IdGen.id(), name: 'Sekop kebun', description: 'Sekop kecil untuk berkebun di rumah.', price: 450, stock: 4, category: 'alat', createdAt: now),
+        Reward(id: IdGen.id(), name: 'Beras lokal 5 kg', description: 'Beras putih kualitas baik dari petani Desa Baha.', price: 550, stock: 10, category: 'sembako', createdAt: now),
+        Reward(id: IdGen.id(), name: 'Minyak goreng 1 liter', description: 'Minyak goreng kemasan pouch 1 liter untuk kebutuhan dapur.', price: 180, stock: 15, category: 'sembako', createdAt: now),
+        Reward(id: IdGen.id(), name: 'Gula pasir 1 kg', description: 'Gula pasir putih bersih kemasan 1 kg.', price: 140, stock: 20, category: 'sembako', createdAt: now),
+        Reward(id: IdGen.id(), name: 'Telur ayam 10 butir', description: 'Telur ayam segar dalam kemasan isi 10 butir.', price: 160, stock: 12, category: 'sembako', createdAt: now),
+        Reward(id: IdGen.id(), name: 'Kopi Baha 250 g', description: 'Kopi bubuk produksi UMKM Desa Baha.', price: 250, stock: 10, category: 'sembako', createdAt: now),
+        Reward(id: IdGen.id(), name: 'Sabun cuci piring 750 ml', description: 'Cairan pencuci piring kemasan pouch isi ulang 750 ml.', price: 100, stock: 25, category: 'rumah_tangga', createdAt: now),
+        Reward(id: IdGen.id(), name: 'Deterjen pakaian 800 g', description: 'Deterjen bubuk untuk mencuci pakaian sehari-hari.', price: 150, stock: 20, category: 'rumah_tangga', createdAt: now),
+        Reward(id: IdGen.id(), name: 'Sabun mandi isi 3', description: 'Paket 3 batang sabun mandi keluarga yang lembut dan harum.', price: 120, stock: 20, category: 'rumah_tangga', createdAt: now),
+        Reward(id: IdGen.id(), name: 'Pembersih lantai 780 ml', description: 'Cairan pembersih lantai harum segar kemasan pouch.', price: 130, stock: 15, category: 'rumah_tangga', createdAt: now),
       ];
 
   static List<Announcement> baseAnnouncements(DateTime now) => [
@@ -142,14 +144,16 @@ class DemoBundle {
   }) {
     final today = Fmt.dateOnly(now);
     final banjars = settings.banjarList;
-    String b(int i) => banjars.isEmpty ? 'Baha Kelod' : banjars[i % banjars.length];
+    String b(int i) => banjars.isEmpty ? 'Pengabetan' : banjars[i % banjars.length];
 
     final wargaSeed = [
       ('I Wayan Sudarta', DefaultAccounts.demoWargaPhone, 'Jl. Baha No. 18'),
       ('Ni Luh Ayu Wulandari', '081200000002', 'Jl. Baha No. 7'),
-      ('Ni Kadek Sari', '081200000003', 'Jl. Baha Kaja No. 22'),
+      ('Ni Kadek Sari', '081200000003', 'Jl. Raya Baha No. 22'),
       ('I Made Sukarta', '081200000004', 'Gg. Melati No. 3'),
       ('Putu Eka Pramana', '081200000005', 'Jl. Baha No. 12'),
+      ('Ni Nyoman Suryani', '081200000006', 'Gg. Sandat No. 5'),
+      ('I Ketut Artana', '081200000007', 'Jl. Desa Baha No. 31'),
     ];
 
     final users = <AppUser>[];
@@ -163,7 +167,7 @@ class DemoBundle {
         pinHash: Security.hashPin(uid, DefaultAccounts.pin),
         role: UserRole.warga,
         banjar: b(i),
-        address: '${w.$3}, Banjar ${b(i)}',
+        address: '${w.$3}, ${Fmt.banjarLabel(b(i))}',
         createdAt: today.subtract(Duration(days: 60 - i)),
       ));
     }
@@ -238,32 +242,37 @@ class DemoBundle {
     final redemptions = <Redemption>[];
     if (rewards.isNotEmpty) {
       final w = users[0];
-      final r = rewards.first;
-      final at = today.subtract(const Duration(days: 10));
-      balances[w.id] = (balances[w.id] ?? 0) - r.price;
-      ledger.add(LedgerEntry(
-        id: IdGen.id(),
-        wargaId: w.id,
-        description: 'Tukar ${r.name}',
-        delta: -r.price,
-        balanceAfter: balances[w.id]!,
-        type: 'tukar',
-        createdAt: at,
-      ));
-      redemptions.add(Redemption(
-        id: IdGen.id(),
-        code: 'TKR-${IdGen.code(4)}',
-        wargaId: w.id,
-        wargaName: w.name,
-        rewardId: r.id,
-        rewardName: r.name,
-        price: r.price,
-        status: RedemptionStatus.diambil,
-        createdAt: at,
-        expiresAt: at.add(Duration(days: settings.redemptionValidDays)),
-        completedAt: at.add(const Duration(days: 1)),
-        handledBy: 'Admin Desa Baha',
-      ));
+      final bal = balances[w.id] ?? 0;
+      final affordable = rewards.where((e) => e.price <= bal).toList()
+        ..sort((a, b) => a.price.compareTo(b.price));
+      if (affordable.isNotEmpty) {
+        final r = affordable.first;
+        final at = today.subtract(const Duration(days: 10));
+        balances[w.id] = bal - r.price;
+        ledger.add(LedgerEntry(
+          id: IdGen.id(),
+          wargaId: w.id,
+          description: 'Tukar ${r.name}',
+          delta: -r.price,
+          balanceAfter: balances[w.id]!,
+          type: 'tukar',
+          createdAt: at,
+        ));
+        redemptions.add(Redemption(
+          id: IdGen.id(),
+          code: 'TKR-${IdGen.code(4)}',
+          wargaId: w.id,
+          wargaName: w.name,
+          rewardId: r.id,
+          rewardName: r.name,
+          price: r.price,
+          status: RedemptionStatus.diambil,
+          createdAt: at,
+          expiresAt: at.add(Duration(days: settings.redemptionValidDays)),
+          completedAt: at.add(const Duration(days: 1)),
+          handledBy: 'Admin Desa Baha',
+        ));
+      }
     }
 
     // Setoran aktif hari ini / besok (berbagai status)

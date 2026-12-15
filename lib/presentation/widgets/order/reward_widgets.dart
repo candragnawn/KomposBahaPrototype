@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/utils/formatters.dart';
@@ -8,7 +9,64 @@ import '../../../data/models/reward_model.dart';
 import '../../../data/models/user_model.dart';
 import '../../providers/app_provider.dart';
 import '../common/custom_button.dart';
+import '../common/kb_image.dart';
 import '../common/kb_widgets.dart';
+
+/// Mencocokkan nama hadiah ke aset gambar PNG lokal (null jika belum punya aset PNG).
+String? rewardAssetOf(Reward r) {
+  final lower = r.name.toLowerCase();
+  if (lower.contains('beras')) return AppAssets.rewardBeras;
+  if (lower.contains('minyak')) return AppAssets.rewardMinyak;
+  if (lower.contains('gula')) return AppAssets.rewardGula;
+  if (lower.contains('telur')) return AppAssets.rewardTelur;
+  if (lower.contains('kopi')) return AppAssets.rewardKopi;
+  if (lower.contains('cuci piring') || lower.contains('piring')) return AppAssets.rewardSabunCuci;
+  if (lower.contains('sabun')) return AppAssets.rewardSabunMandi;
+  return null;
+}
+
+/// Ikon khusus untuk hadiah yang memakai tampilan ikon (mis. deterjen, pembersih, atau hadiah kustom).
+IconData rewardIconOf(Reward r) {
+  final lower = r.name.toLowerCase();
+  if (lower.contains('deterjen') || lower.contains('detergen') || lower.contains('cuci baju')) {
+    return Icons.local_laundry_service_rounded;
+  }
+  if (lower.contains('pembersih') || lower.contains('lantai')) {
+    return Icons.cleaning_services_rounded;
+  }
+  return r.icon;
+}
+
+/// Thumbnail hadiah: menampilkan gambar PNG jika tersedia, atau ikon kategori.
+class RewardThumbnail extends StatelessWidget {
+  final Reward reward;
+  final double size;
+  final double radius;
+
+  const RewardThumbnail({
+    super.key,
+    required this.reward,
+    this.size = 50,
+    this.radius = 8,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final asset = rewardAssetOf(reward);
+    final fallback = Icon(rewardIconOf(reward), color: reward.tone, size: size * 0.45);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(radius),
+      child: Container(
+        width: size,
+        height: size,
+        color: reward.toneLight,
+        child: asset != null
+            ? KbImage(asset, fit: BoxFit.cover, fallback: fallback)
+            : Center(child: fallback),
+      ),
+    );
+  }
+}
 
 /// Tiket kode penukaran — ditunjukkan ke petugas Kantor Desa.
 Future<void> showRedemptionTicket(BuildContext context, Redemption r) {
@@ -30,22 +88,34 @@ Future<void> showRedemptionTicket(BuildContext context, Redemption r) {
               Text('Kode penukaran', style: AppTypography.titleLarge, textAlign: TextAlign.center),
               const SizedBox(height: 16),
               Container(
-                padding: const EdgeInsets.all(20),
+                padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  gradient: current.status == RedemptionStatus.menunggu ? AppColors.goldGradient : null,
-                  color: current.status == RedemptionStatus.menunggu ? null : AppColors.sageLight,
-                  borderRadius: BorderRadius.circular(22),
+                  color: current.status == RedemptionStatus.menunggu ? AppColors.goldLight : AppColors.surface,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: current.status == RedemptionStatus.menunggu
+                        ? AppColors.gold.withValues(alpha: 0.55)
+                        : AppColors.border,
+                  ),
                 ),
                 child: Column(
                   children: [
                     Text(current.rewardName, style: AppTypography.titleMedium, textAlign: TextAlign.center),
                     const SizedBox(height: 12),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-                      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+                      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: AppColors.border),
+                      ),
                       child: SelectableText(
                         current.code,
-                        style: AppTypography.displayLarge.copyWith(letterSpacing: 4, color: AppColors.primaryDark),
+                        style: AppTypography.displayMedium.copyWith(
+                          letterSpacing: 3,
+                          color: AppColors.primaryDark,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -121,39 +191,57 @@ class RedemptionTicketCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final r = redemption;
     final daysLeft = r.expiresAt.difference(DateTime.now()).inDays;
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          gradient: AppColors.goldGradient,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [BoxShadow(color: AppColors.gold.withValues(alpha: 0.3), blurRadius: 14, offset: const Offset(0, 5))],
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 54,
-              height: 54,
-              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
-              child: const Icon(Icons.confirmation_number_rounded, color: AppColors.goldDark, size: 30),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(r.rewardName, style: AppTypography.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
-                  Text(r.code, style: AppTypography.titleLarge.copyWith(letterSpacing: 2, color: AppColors.primaryDeep)),
-                  Text(
-                    daysLeft <= 0 ? 'Berakhir hari ini' : 'Berlaku $daysLeft hari lagi',
-                    style: AppTypography.bodySmall.copyWith(color: AppColors.goldText),
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.gold.withValues(alpha: 0.65), width: 1.2),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(12),
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: AppColors.goldLight,
+                    borderRadius: BorderRadius.circular(10),
                   ),
-                ],
-              ),
+                  child: const Icon(Icons.confirmation_number_outlined, color: AppColors.goldDark, size: 22),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(r.rewardName, style: AppTypography.titleSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      const SizedBox(height: 2),
+                      Text(
+                        r.code,
+                        style: AppTypography.titleLarge.copyWith(
+                          letterSpacing: 1.5,
+                          color: AppColors.primaryDark,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                      const SizedBox(height: 1),
+                      Text(
+                        daysLeft <= 0 ? 'Berakhir hari ini' : 'Berlaku $daysLeft hari lagi',
+                        style: AppTypography.bodySmall.copyWith(color: AppColors.goldText),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.qr_code_2_rounded, color: AppColors.dark, size: 28),
+              ],
             ),
-            const Icon(Icons.qr_code_2_rounded, color: AppColors.dark, size: 34),
-          ],
+          ),
         ),
       ),
     );

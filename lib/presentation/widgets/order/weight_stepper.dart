@@ -34,11 +34,11 @@ class WeightStepper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         color: AppColors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.border, width: 1.5),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppColors.border, width: 1),
       ),
       child: Column(
         children: [
@@ -50,32 +50,51 @@ class WeightStepper extends StatelessWidget {
                   children: [
                     Text(
                       Fmt.kg(value),
-                      style: AppTypography.displayLarge.copyWith(fontSize: 40, color: AppColors.primaryDark),
+                      style: AppTypography.displayLarge.copyWith(
+                        fontSize: 24,
+                        color: AppColors.primaryDark,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
                     ),
-                    Text(unit, style: AppTypography.titleSmall.copyWith(color: AppColors.muted)),
+                    Text(unit, style: AppTypography.bodySmall),
                   ],
                 ),
               ),
               _RoundButton(icon: Icons.add_rounded, onTap: value < max ? () => _set(value + step) : null, label: 'Tambah'),
             ],
           ),
-          const SizedBox(height: 12),
-          Wrap(
-            alignment: WrapAlignment.center,
-            spacing: 8,
-            runSpacing: 8,
+          const SizedBox(height: 10),
+          Row(
             children: [
               for (final q in const [5.0, 10.0, 15.0, 20.0, 30.0])
                 if (q >= min && q <= max)
-                  ChoiceChip(
-                    label: Text('${Fmt.kg(q)} $unit'),
-                    selected: value == q,
-                    onSelected: (_) => _set(q),
-                    selectedColor: AppColors.primary,
-                    labelStyle: AppTypography.labelLarge.copyWith(
-                      color: value == q ? Colors.white : AppColors.primaryDark,
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 3),
+                      child: GestureDetector(
+                        onTap: () => _set(q),
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 160),
+                          padding: const EdgeInsets.symmetric(vertical: 6),
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: value == q ? AppColors.primary : AppColors.primarySurface,
+                            borderRadius: BorderRadius.circular(6),
+                            border: Border.all(
+                              color: value == q ? AppColors.primary : AppColors.border,
+                            ),
+                          ),
+                          child: Text(
+                            '${Fmt.kg(q)} $unit',
+                            maxLines: 1,
+                            style: AppTypography.labelSmall.copyWith(
+                              fontSize: 11,
+                              color: value == q ? Colors.white : AppColors.dark,
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
-                    showCheckmark: false,
                   ),
             ],
           ),
@@ -99,14 +118,14 @@ class _RoundButton extends StatelessWidget {
       label: label,
       child: Material(
         color: enabled ? AppColors.primary : AppColors.disabled,
-        shape: const CircleBorder(),
+        borderRadius: BorderRadius.circular(8),
         child: InkWell(
-          customBorder: const CircleBorder(),
+          borderRadius: BorderRadius.circular(8),
           onTap: onTap,
           child: SizedBox(
-            width: 64,
-            height: 64,
-            child: Icon(icon, color: Colors.white, size: 34),
+            width: 36,
+            height: 36,
+            child: Icon(icon, color: Colors.white, size: 18),
           ),
         ),
       ),

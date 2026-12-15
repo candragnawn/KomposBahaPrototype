@@ -32,21 +32,14 @@ class OrderCard extends StatelessWidget {
     final o = order;
     final kgText = o.officialKg != null ? '${Fmt.kg(o.officialKg!)} kg (resmi)' : '±${Fmt.kg(o.estimatedKg)} kg';
     return Container(
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(AppCardTheme.radiusMedium),
-        border: Border.all(color: AppColors.border),
-        boxShadow: [
-          BoxShadow(color: o.status.color.withValues(alpha: 0.08), blurRadius: 16, offset: const Offset(0, 5)),
-        ],
-      ),
+      decoration: AppCardTheme.card(),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
           borderRadius: BorderRadius.circular(AppCardTheme.radiusMedium),
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -54,29 +47,29 @@ class OrderCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
-                      width: 56,
-                      height: 56,
+                      width: 36,
+                      height: 36,
                       decoration: BoxDecoration(
                         color: o.status.background,
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(8),
                       ),
-                      child: Icon(o.status.icon, color: o.status.color, size: 28),
+                      child: Icon(o.status.icon, color: o.status.color, size: 18),
                     ),
-                    const SizedBox(width: 14),
+                    const SizedBox(width: 10),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             showWarga ? o.wargaName : 'Setoran ${o.code}',
-                            style: AppTypography.titleMedium,
+                            style: AppTypography.titleSmall,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
-                          const SizedBox(height: 2),
+                          const SizedBox(height: 1),
                           Text(
-                            showWarga ? '${o.code} · Banjar ${o.banjar}' : kgText,
-                            style: AppTypography.bodyMedium.copyWith(color: AppColors.muted),
+                            showWarga ? '${o.code} · ${Fmt.banjarLabel(o.banjar)}' : kgText,
+                            style: AppTypography.bodySmall,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -85,22 +78,22 @@ class OrderCard extends StatelessWidget {
                     ),
                     if (onTap != null)
                       const Padding(
-                        padding: EdgeInsets.only(top: 14),
-                        child: Icon(Icons.chevron_right_rounded, color: AppColors.mutedLight, size: 28),
+                        padding: EdgeInsets.only(top: 8),
+                        child: Icon(Icons.chevron_right_rounded, color: AppColors.mutedLight, size: 18),
                       ),
                   ],
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 8),
                 Wrap(
-                  spacing: 14,
-                  runSpacing: 6,
+                  spacing: 10,
+                  runSpacing: 4,
                   children: [
-                    _Meta(icon: Icons.event_rounded, text: Fmt.relativeDay(o.pickupDate)),
-                    _Meta(icon: Icons.schedule_rounded, text: o.timeSlot),
-                    if (showWarga) _Meta(icon: Icons.scale_rounded, text: kgText),
+                    _Meta(icon: Icons.event_outlined, text: Fmt.relativeDay(o.pickupDate)),
+                    _Meta(icon: Icons.schedule_outlined, text: o.timeSlot),
+                    if (showWarga) _Meta(icon: Icons.scale_outlined, text: kgText),
                   ],
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 8),
                 Row(
                   children: [
                     Flexible(child: OrderStatusBadge(status: o.status)),
@@ -112,7 +105,7 @@ class OrderCard extends StatelessWidget {
                       ),
                   ],
                 ),
-                if (footer != null) ...[const SizedBox(height: 12), footer!],
+                if (footer != null) ...[const SizedBox(height: 10), footer!],
               ],
             ),
           ),
@@ -132,8 +125,8 @@ class _Meta extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 18, color: AppColors.primary),
-        const SizedBox(width: 5),
+        Icon(icon, size: 14, color: AppColors.primary),
+        const SizedBox(width: 4),
         Text(text, style: AppTypography.bodySmall.copyWith(color: AppColors.dark)),
       ],
     );
@@ -224,32 +217,32 @@ class _TimelineRow extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SizedBox(
-            width: 36,
+            width: 28,
             child: Column(
               children: [
                 Container(
-                  width: 32,
-                  height: 32,
+                  width: 24,
+                  height: 24,
                   decoration: BoxDecoration(
                     color: done ? color : AppColors.white,
                     shape: BoxShape.circle,
-                    border: Border.all(color: done ? color : AppColors.disabled, width: 2.5),
-                    boxShadow: current
-                        ? [BoxShadow(color: color.withValues(alpha: 0.35), blurRadius: 10, spreadRadius: 2)]
-                        : null,
+                    border: Border.all(
+                      color: done ? color : AppColors.disabled,
+                      width: current ? 3 : 1.8,
+                    ),
                   ),
                   child: Icon(
                     icon ?? (done ? Icons.check_rounded : Icons.circle),
-                    size: done ? 20 : 8,
+                    size: done ? 14 : 6,
                     color: done ? Colors.white : AppColors.disabled,
                   ),
                 ),
                 if (!isLast)
                   Expanded(
                     child: Container(
-                      width: 3,
+                      width: 2,
                       margin: const EdgeInsets.symmetric(vertical: 2),
-                      color: done ? color.withValues(alpha: 0.5) : AppColors.border,
+                      color: done ? color.withValues(alpha: 0.45) : AppColors.border,
                     ),
                   ),
               ],

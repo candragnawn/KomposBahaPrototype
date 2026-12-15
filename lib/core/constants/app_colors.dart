@@ -1,58 +1,57 @@
 import 'package:flutter/material.dart';
 
 /// KOMPOS BAHA Brand Color Palette
-/// Diambil langsung dari logo Kompos Baha:
-/// hijau daun, hijau sawah tua, sage perbukitan, cokelat tanah, dan emas.
+/// Hijau emerald segar + abu dingin bersih (ala blu & Duitin) + emas untuk poin.
 abstract class AppColors {
-  // ─── Primary Green Ramp (daun & sawah) ──────────────────────────────────
-  static const Color primary = Color(0xFF5C6A40); // hijau daun (logo)
-  static const Color primaryDark = Color(0xFF3E4D2F); // hijau sawah tua (logo)
-  static const Color primaryDeep = Color(0xFF2D3723); // hijau pura (logo)
-  static const Color primaryMedium = Color(0xFF768655);
-  static const Color primaryLight = Color(0xFFA9B58A);
-  static const Color primarySurface = Color(0xFFF0F2E6);
-  static const Color primaryBorder = Color(0xFFDCE1CB);
+  // ─── Primary Green Ramp (segar & tegas) ─────────────────────────────────
+  static const Color primary = Color(0xFF157A4F);
+  static const Color primaryDark = Color(0xFF0F5C3B);
+  static const Color primaryDeep = Color(0xFF0A3F28);
+  static const Color primaryMedium = Color(0xFF239664);
+  static const Color primaryLight = Color(0xFF8BD3B3);
+  static const Color primarySurface = Color(0xFFF3F6F8);
+  static const Color primaryBorder = Color(0xFFDCE5E9);
 
-  // ─── Sage (perbukitan) ──────────────────────────────────────────────────
-  static const Color sage = Color(0xFFBDBD9D);
-  static const Color sageLight = Color(0xFFEFEFE4);
+  // ─── Sage / Soft neutral ────────────────────────────────────────────────
+  static const Color sage = Color(0xFFCBD5E1);
+  static const Color sageLight = Color(0xFFF1F5F9);
 
-  // ─── Soil / Tanah ──────────────────────────────────────────────────────
-  static const Color soil = Color(0xFF50412A);
-  static const Color soilMedium = Color(0xFF7A6446);
-  static const Color soilLight = Color(0xFFF4EEE5);
+  // ─── Soil / Earth accent ────────────────────────────────────────────────
+  static const Color soil = Color(0xFF475569);
+  static const Color soilMedium = Color(0xFF64748B);
+  static const Color soilLight = Color(0xFFF1F5F9);
 
-  // ─── Gold / Accent (lengkung emas logo) ────────────────────────────────
-  static const Color gold = Color(0xFFD8B43C);
-  static const Color goldLight = Color(0xFFFBF3D8);
-  static const Color goldDark = Color(0xFFB08E1E);
-  static const Color goldText = Color(0xFF5B470C);
+  // ─── Gold / Accent (khusus poin & hadiah) ───────────────────────────────
+  static const Color gold = Color(0xFFE5A00D);
+  static const Color goldLight = Color(0xFFFEF8E6);
+  static const Color goldDark = Color(0xFFB4690E);
+  static const Color goldText = Color(0xFF7C4A03);
 
-  // ─── Neutrals ──────────────────────────────────────────────────────────
-  static const Color dark = Color(0xFF1F2618);
-  static const Color surface = Color(0xFFF7F7F1);
+  // ─── Neutrals (crisp cool slate) ────────────────────────────────────────
+  static const Color dark = Color(0xFF111827);
+  static const Color surface = Color(0xFFF5F7F9);
   static const Color white = Color(0xFFFFFFFF);
-  static const Color muted = Color(0xFF5D6452); // kontras tinggi utk usia 40-60
-  static const Color mutedLight = Color(0xFF8A9080);
-  static const Color border = Color(0xFFE2E4D6);
-  static const Color disabled = Color(0xFFD5D8C8);
+  static const Color muted = Color(0xFF64748B);
+  static const Color mutedLight = Color(0xFF94A3B8);
+  static const Color border = Color(0xFFE5E9EE);
+  static const Color disabled = Color(0xFFCBD5E1);
 
-  // ─── Semantic ──────────────────────────────────────────────────────────
-  static const Color success = Color(0xFF2E7D32);
-  static const Color successLight = Color(0xFFE8F5E9);
-  static const Color error = Color(0xFFC62828);
-  static const Color errorLight = Color(0xFFFDECEA);
-  static const Color warning = Color(0xFFB45F06);
-  static const Color warningLight = Color(0xFFFFF3E0);
-  static const Color info = Color(0xFF1F5F8B);
-  static const Color infoLight = Color(0xFFE6F0F7);
+  // ─── Semantic ───────────────────────────────────────────────────────────
+  static const Color success = Color(0xFF15803D);
+  static const Color successLight = Color(0xFFECFDF3);
+  static const Color error = Color(0xFFDC2626);
+  static const Color errorLight = Color(0xFFFEF2F2);
+  static const Color warning = Color(0xFFD97706);
+  static const Color warningLight = Color(0xFFFFFBEB);
+  static const Color info = Color(0xFF0284C7);
+  static const Color infoLight = Color(0xFFF0F9FF);
 
-  // ─── Category Colors (kartu menu) ──────────────────────────────────────
-  static const Color categorySetor = Color(0xFFF0F2E6);
-  static const Color categoryHadiah = Color(0xFFFBF3D8);
-  static const Color categoryRiwayat = Color(0xFFF4EEE5);
+  // ─── Category Colors ────────────────────────────────────────────────────
+  static const Color categorySetor = Color(0xFFECFDF3);
+  static const Color categoryHadiah = Color(0xFFFEF8E6);
+  static const Color categoryRiwayat = Color(0xFFF1F5F9);
 
-  // ─── Gradient ──────────────────────────────────────────────────────────
+  // ─── Gradient ───────────────────────────────────────────────────────────
   static const LinearGradient primaryGradient = LinearGradient(
     colors: [primaryDark, primary],
     begin: Alignment.topLeft,

@@ -37,6 +37,16 @@ class RateVersion {
 
 /// Pengaturan layanan (bisa diubah Admin Desa).
 class AppSettings {
+  static const List<String> defaultBanjars = [
+    'Pengabetan',
+    'Kedua',
+    'Gegaran',
+    'Bedil',
+    'Busana Kaja',
+    'Busana Kelod',
+    'Cengkok',
+  ];
+
   /// Poin per kg untuk kualitas Baik.
   final int pointsPerKg;
 
@@ -78,7 +88,7 @@ class AppSettings {
     this.maxActiveOrders = 2,
     this.redemptionValidDays = 7,
     this.timeSlots = const ['08.00 - 10.00', '10.00 - 12.00', '14.00 - 16.00'],
-    this.banjarList = const ['Baha Kaja', 'Baha Tengah', 'Baha Kelod', 'Munggu Baha'],
+    this.banjarList = defaultBanjars,
     this.serviceDays = const [1, 2, 3, 4, 5, 6],
     this.adminPhone = '081100000001',
     this.officeAddress = 'Kantor Desa Baha, Kec. Mengwi, Kab. Badung, Bali',

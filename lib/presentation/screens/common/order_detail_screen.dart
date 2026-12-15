@@ -236,10 +236,10 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
             child: Row(
               children: [
                 Container(
-                  width: 60,
-                  height: 60,
-                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
-                  child: Icon(o.status.icon, color: o.status.color, size: 32),
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
+                  child: Icon(o.status.icon, color: o.status.color, size: 22),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
@@ -329,7 +329,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                 InfoRow(icon: Icons.event_rounded, label: 'Tanggal', value: Fmt.relativeDay(o.pickupDate)),
                 InfoRow(icon: Icons.schedule_rounded, label: 'Jam', value: '${o.timeSlot} WITA'),
                 InfoRow(icon: Icons.scale_rounded, label: 'Perkiraan berat', value: '±${Fmt.kg(o.estimatedKg)} kg'),
-                InfoRow(icon: Icons.location_city_rounded, label: 'Banjar', value: o.banjar),
+                InfoRow(icon: Icons.location_city_rounded, label: 'Banjar', value: Fmt.banjarLabel(o.banjar)),
                 InfoRow(icon: Icons.home_rounded, label: 'Alamat', value: o.address),
                 if (o.notes.isNotEmpty) InfoRow(icon: Icons.sticky_note_2_rounded, label: 'Catatan', value: o.notes),
               ],
@@ -342,7 +342,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
             const SectionHeader(title: 'Warga'),
             _PersonCard(
               name: o.wargaName,
-              subtitle: '${Fmt.phone(o.wargaPhone)} · Banjar ${o.banjar}',
+              subtitle: '${Fmt.phone(o.wargaPhone)} · ${Fmt.banjarLabel(o.banjar)}',
               phone: o.wargaPhone,
               address: o.address,
             ),

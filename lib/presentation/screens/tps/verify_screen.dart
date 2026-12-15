@@ -104,7 +104,7 @@ class _VerifyScreenState extends State<VerifyScreen> {
             child: Column(
               children: [
                 InfoRow(icon: Icons.person_rounded, label: 'Warga', value: o.wargaName),
-                InfoRow(icon: Icons.location_city_rounded, label: 'Banjar', value: o.banjar),
+                InfoRow(icon: Icons.location_city_rounded, label: 'Banjar', value: Fmt.banjarLabel(o.banjar)),
                 InfoRow(icon: Icons.scale_rounded, label: 'Perkiraan warga', value: '±${Fmt.kg(o.estimatedKg)} kg'),
                 InfoRow(icon: Icons.local_shipping_rounded, label: 'Driver', value: o.driverName ?? '-'),
               ],
@@ -193,19 +193,25 @@ class _VerifyScreenState extends State<VerifyScreen> {
 
           if (preview != null)
             Container(
-              padding: const EdgeInsets.all(18),
+              padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                gradient: AppColors.goldGradient,
-                borderRadius: BorderRadius.circular(20),
+                color: AppColors.goldLight,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: AppColors.gold.withValues(alpha: 0.5)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text('Poin yang akan diberikan', style: AppTypography.bodyMedium.copyWith(color: AppColors.goldText)),
+                  Text('Poin yang akan diberikan', style: AppTypography.bodySmall.copyWith(color: AppColors.goldText)),
+                  const SizedBox(height: 2),
                   Text(
                     '+${Fmt.number(preview.$1 + preview.$2)} poin',
-                    style: AppTypography.displayMedium.copyWith(color: AppColors.dark),
+                    style: AppTypography.displayMedium.copyWith(
+                      color: AppColors.dark,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
                   ),
+                  const SizedBox(height: 2),
                   Text(
                     'Poin dasar ${Fmt.number(preview.$1)}${preview.$2 > 0 ? ' + bonus ${preview.$2}' : ''}',
                     style: AppTypography.bodySmall.copyWith(color: AppColors.goldText),

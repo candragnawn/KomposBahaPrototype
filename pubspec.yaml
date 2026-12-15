@@ -1,5 +1,5 @@
 name: kompos_baha
-description: "Kompos Baha - Layanan setor kompos, poin, dan hadiah untuk warga Desa Baha."
+description: "GoBaha - Layanan setor kompos, poin, dan hadiah untuk warga Desa Baha."
 publish_to: 'none'
 
 version: 1.0.0+1
@@ -27,6 +27,15 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.1
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/images/gobaha.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/images/gobaha.png"
+  min_sdk_android: 21
 
 flutter:
   uses-material-design: true
@@ -36,4 +45,5 @@ flutter:
   # (otomatis memakai tampilan cadangan/fallback).
   assets:
     - assets/images/
+    - assets/images/kompos/
     - assets/illustrations/

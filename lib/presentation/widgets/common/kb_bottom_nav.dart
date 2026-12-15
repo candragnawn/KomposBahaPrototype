@@ -1,23 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../core/constants/app_colors.dart';
+import 'kb_icons.dart';
 
 class KbNavItem {
   final IconData activeIcon;
   final IconData inactiveIcon;
+  final KbIconType? svgIcon;
   final String label;
   final int badge;
+
+  /// Jika true, tombol dirender menonjol bulat di tengah (gaya Duitin).
+  final bool isFeatured;
 
   const KbNavItem({
     required this.activeIcon,
     required this.inactiveIcon,
+    this.svgIcon,
     required this.label,
     this.badge = 0,
+    this.isFeatured = false,
   });
 }
 
-/// Bottom navigation bergaya CulTask: putih, sudut atas membulat,
-/// ikon dalam pil, label selalu tampil, titik aktif.
+/// Bottom navigation datar & compact dengan garis batas atas 1px (ala Shopee + Duitin).
 class KbBottomNav extends StatelessWidget {
   final List<KbNavItem> items;
   final int currentIndex;
@@ -30,24 +36,23 @@ class KbBottomNav extends StatelessWidget {
     required this.onTap,
   });
 
+  static const double _barHeight = 54;
+  static const double _overhang = 12;
+
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-        boxShadow: [
-          BoxShadow(
-            color: Color(0x1F3E4D2F),
-            blurRadius: 24,
-            offset: Offset(0, -6),
-          ),
-        ],
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(8, 10, 8, 6),
+    final hasFeatured = items.any((e) => e.isFeatured);
+    final bottomInset = MediaQuery.of(context).padding.bottom;
+
+    if (!hasFeatured) {
+      return Container(
+        decoration: const BoxDecoration(
+          color: AppColors.white,
+          border: Border(top: BorderSide(color: AppColors.border, width: 1)),
+        ),
+        padding: EdgeInsets.only(bottom: bottomInset),
+        child: SizedBox(
+          height: _barHeight,
           child: Row(
             children: [
               for (int i = 0; i < items.length; i++)
@@ -62,19 +67,68 @@ class KbBottomNav extends StatelessWidget {
             ],
           ),
         ),
+      );
+    }
+
+    return SizedBox(
+      height: _barHeight + _overhang + bottomInset,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            top: _overhang,
+            child: Container(
+              decoration: const BoxDecoration(
+                color: AppColors.white,
+                border: Border(top: BorderSide(color: AppColors.border, width: 1)),
+              ),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.only(bottom: bottomInset),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                for (int i = 0; i < items.length; i++)
+                  items[i].isFeatured
+                      ? _FeaturedNavButton(
+                          item: items[i],
+                          isActive: i == currentIndex,
+                          height: _barHeight + _overhang,
+                          onTap: () {
+                            HapticFeedback.mediumImpact();
+                            onTap(i);
+                          },
+                        )
+                      : _NavButton(
+                          item: items[i],
+                          isActive: i == currentIndex,
+                          height: _barHeight,
+                          onTap: () {
+                            HapticFeedback.selectionClick();
+                            onTap(i);
+                          },
+                        ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
 }
 
-class _NavButton extends StatelessWidget {
+class _FeaturedNavButton extends StatelessWidget {
   final KbNavItem item;
   final bool isActive;
+  final double height;
   final VoidCallback onTap;
 
-  const _NavButton({required this.item, required this.isActive, required this.onTap});
-
-  static const _inactive = Color(0xFF8E937F);
+  const _FeaturedNavButton({
+    required this.item,
+    required this.isActive,
+    required this.height,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -86,77 +140,144 @@ class _NavButton extends StatelessWidget {
         child: GestureDetector(
           onTap: onTap,
           behavior: HitTestBehavior.opaque,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 250),
-                curve: Curves.easeOutCubic,
-                height: 42,
-                width: 60,
-                decoration: BoxDecoration(
-                  color: isActive ? AppColors.primary.withValues(alpha: 0.12) : Colors.transparent,
-                  borderRadius: BorderRadius.circular(14),
+          child: SizedBox(
+            height: height,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Container(
+                  width: 46,
+                  height: 46,
+                  padding: const EdgeInsets.all(2.5),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AppColors.white,
+                    border: Border.all(color: AppColors.border, width: 1),
+                  ),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 180),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: isActive ? AppColors.primaryDark : AppColors.primary,
+                    ),
+                    alignment: Alignment.center,
+                    child: item.svgIcon != null
+                        ? KbIcon(
+                            item.svgIcon!,
+                            size: 21,
+                            color: AppColors.white,
+                            fillColor: AppColors.white,
+                            filled: true,
+                          )
+                        : Icon(
+                            isActive ? item.activeIcon : item.inactiveIcon,
+                            color: AppColors.white,
+                            size: 21,
+                          ),
+                  ),
                 ),
-                child: Stack(
+                const SizedBox(height: 2),
+                Text(
+                  item.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: isActive ? FontWeight.w600 : FontWeight.w500,
+                    color: isActive ? AppColors.primaryDark : AppColors.primary,
+                    fontFamily: DefaultTextStyle.of(context).style.fontFamily,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NavButton extends StatelessWidget {
+  final KbNavItem item;
+  final bool isActive;
+  final double height;
+  final VoidCallback onTap;
+
+  const _NavButton({
+    required this.item,
+    required this.isActive,
+    this.height = 54,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final color = isActive ? AppColors.primary : AppColors.mutedLight;
+    return Expanded(
+      child: Semantics(
+        button: true,
+        selected: isActive,
+        label: item.label,
+        child: GestureDetector(
+          onTap: onTap,
+          behavior: HitTestBehavior.opaque,
+          child: SizedBox(
+            height: height,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Stack(
                   alignment: Alignment.center,
                   clipBehavior: Clip.none,
                   children: [
-                    AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 200),
-                      transitionBuilder: (child, anim) => ScaleTransition(scale: anim, child: child),
-                      child: Icon(
+                    if (item.svgIcon != null)
+                      KbIcon(
+                        item.svgIcon!,
+                        size: 20,
+                        color: color,
+                        filled: isActive,
+                      )
+                    else
+                      Icon(
                         isActive ? item.activeIcon : item.inactiveIcon,
-                        key: ValueKey(isActive),
-                        color: isActive ? AppColors.primary : _inactive,
-                        size: 26,
+                        color: color,
+                        size: 20,
                       ),
-                    ),
                     if (item.badge > 0)
                       Positioned(
-                        top: 2,
-                        right: 8,
+                        top: -4,
+                        right: -9,
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
-                          constraints: const BoxConstraints(minWidth: 18),
+                          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                          constraints: const BoxConstraints(minWidth: 15),
                           decoration: BoxDecoration(
                             color: AppColors.error,
                             borderRadius: BorderRadius.circular(99),
-                            border: Border.all(color: Colors.white, width: 1.5),
+                            border: Border.all(color: Colors.white, width: 1.2),
                           ),
                           child: Text(
                             item.badge > 99 ? '99+' : '${item.badge}',
                             textAlign: TextAlign.center,
-                            style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w800),
+                            style: const TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.w700),
                           ),
                         ),
                       ),
                   ],
                 ),
-              ),
-              const SizedBox(height: 4),
-              AnimatedDefaultTextStyle(
-                duration: const Duration(milliseconds: 200),
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: isActive ? FontWeight.w800 : FontWeight.w600,
-                  color: isActive ? AppColors.primary : _inactive,
-                  fontFamily: DefaultTextStyle.of(context).style.fontFamily,
+                const SizedBox(height: 3),
+                Text(
+                  item.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: isActive ? FontWeight.w600 : FontWeight.w400,
+                    color: color,
+                    fontFamily: DefaultTextStyle.of(context).style.fontFamily,
+                  ),
                 ),
-                child: Text(item.label, maxLines: 1, overflow: TextOverflow.ellipsis),
-              ),
-              const SizedBox(height: 4),
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 250),
-                curve: Curves.easeOutCubic,
-                width: isActive ? 18 : 0,
-                height: 3,
-                decoration: BoxDecoration(
-                  color: AppColors.gold,
-                  borderRadius: BorderRadius.circular(99),
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

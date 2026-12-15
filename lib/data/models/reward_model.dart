@@ -8,7 +8,7 @@ class Reward {
   final String description;
   final int price;
   final int stock;
-  final String category; // bibit, pupuk, sembako, alat, lainnya
+  final String category; // sembako, rumah_tangga, lainnya
   final bool isActive;
   final DateTime createdAt;
 
@@ -18,44 +18,36 @@ class Reward {
     this.description = '',
     required this.price,
     required this.stock,
-    this.category = 'lainnya',
+    this.category = 'sembako',
     this.isActive = true,
     required this.createdAt,
   });
 
   bool get isAvailable => isActive && stock > 0;
 
-  static const List<String> categories = ['bibit', 'pertanian', 'sembako', 'alat', 'lainnya'];
+  static const List<String> categories = ['sembako', 'rumah_tangga', 'lainnya'];
 
   static String categoryLabel(String c) => switch (c) {
-        'bibit' => 'Bibit tanaman',
-        'pertanian' => 'Perlengkapan tani',
         'sembako' => 'Sembako',
-        'alat' => 'Alat kebun',
+        'rumah_tangga' => 'Kebutuhan rumah tangga',
         _ => 'Lainnya',
       };
 
   IconData get icon => switch (category) {
-        'bibit' => Icons.spa_rounded,
-        'pertanian' => Icons.grass_rounded,
         'sembako' => Icons.rice_bowl_rounded,
-        'alat' => Icons.handyman_rounded,
+        'rumah_tangga' => Icons.shopping_basket_rounded,
         _ => Icons.card_giftcard_rounded,
       };
 
   Color get tone => switch (category) {
-        'bibit' => AppColors.primary,
-        'pertanian' => AppColors.primaryDark,
         'sembako' => AppColors.goldDark,
-        'alat' => AppColors.soil,
+        'rumah_tangga' => AppColors.primary,
         _ => AppColors.soilMedium,
       };
 
   Color get toneLight => switch (category) {
-        'bibit' => AppColors.primarySurface,
-        'pertanian' => AppColors.sageLight,
         'sembako' => AppColors.goldLight,
-        'alat' => AppColors.soilLight,
+        'rumah_tangga' => AppColors.primarySurface,
         _ => AppColors.soilLight,
       };
 

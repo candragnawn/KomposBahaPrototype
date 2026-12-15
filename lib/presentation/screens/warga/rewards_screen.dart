@@ -69,7 +69,7 @@ class _RewardsScreenState extends State<RewardsScreen> {
         SliverToBoxAdapter(
           child: KbResponsive(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -78,24 +78,24 @@ class _RewardsScreenState extends State<RewardsScreen> {
                     caption: '${app.settings.pointsPerKg} poin untuk setiap 1 kg kompos',
                   ),
                   if (pending.isNotEmpty) ...[
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 16),
                     SectionHeader(
                       title: 'Hadiah siap diambil',
                       subtitle: 'Tunjukkan kode di Kantor Desa Baha',
                     ),
                     for (final r in pending) ...[
                       RedemptionTicketCard(redemption: r, onTap: () => showRedemptionTicket(context, r)),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 8),
                     ],
                   ],
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 16),
                   const SectionHeader(title: 'Katalog hadiah'),
                   KbFilterChips(
                     labels: categories.map((c) => c == 'semua' ? 'Semua' : Reward.categoryLabel(c)).toList(),
                     index: _filter,
                     onChanged: (i) => setState(() => _filter = i),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 12),
                   if (rewards.isEmpty)
                     const EmptyState(
                       icon: Icons.card_giftcard_rounded,
@@ -105,9 +105,9 @@ class _RewardsScreenState extends State<RewardsScreen> {
                   else
                     for (final r in rewards) ...[
                       _RewardCard(reward: r, points: u.points, pointsPerKg: app.settings.pointsPerKg, onRedeem: () => _redeem(r)),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 8),
                     ],
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 8),
                   InfoBanner(
                     title: 'Syarat penukaran',
                     message: '• Hadiah diambil di Kantor Desa Baha.\n'
@@ -146,30 +146,25 @@ class _RewardCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: 68,
-                height: 68,
-                decoration: BoxDecoration(color: r.toneLight, borderRadius: BorderRadius.circular(18)),
-                child: Icon(r.icon, color: r.tone, size: 36),
-              ),
-              const SizedBox(width: 14),
+              RewardThumbnail(reward: r, size: 50),
+              const SizedBox(width: 10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(r.name, style: AppTypography.titleMedium),
+                    Text(r.name, style: AppTypography.titleSmall),
                     if (r.description.isNotEmpty)
                       Text(r.description, style: AppTypography.bodySmall, maxLines: 2, overflow: TextOverflow.ellipsis),
                     const SizedBox(height: 6),
                     Row(
                       children: [
-                        const Icon(Icons.stars_rounded, color: AppColors.goldDark, size: 22),
+                        const Icon(Icons.stars_rounded, color: AppColors.goldDark, size: 18),
                         const SizedBox(width: 4),
-                        Text('${Fmt.number(r.price)} poin', style: AppTypography.titleMedium.copyWith(color: AppColors.goldText)),
+                        Text('${Fmt.number(r.price)} poin', style: AppTypography.titleSmall.copyWith(color: AppColors.goldText)),
                         const Spacer(),
                         Text(
                           soldOut ? 'Stok habis' : 'Stok ${r.stock}',
-                          style: AppTypography.labelMedium.copyWith(color: soldOut ? AppColors.error : AppColors.muted),
+                          style: AppTypography.labelSmall.copyWith(color: soldOut ? AppColors.error : AppColors.muted),
                         ),
                       ],
                     ),
@@ -178,13 +173,13 @@ class _RewardCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           if (!enough && !soldOut) ...[
             ClipRRect(
               borderRadius: BorderRadius.circular(99),
               child: LinearProgressIndicator(
                 value: progress,
-                minHeight: 10,
+                minHeight: 6,
                 backgroundColor: AppColors.sageLight,
                 valueColor: const AlwaysStoppedAnimation(AppColors.gold),
               ),

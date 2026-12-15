@@ -129,4 +129,15 @@ abstract class Fmt {
     if (h < 19) return 'Selamat sore';
     return 'Selamat malam';
   }
+
+  /// Format nama banjar secara konsisten tanpa duplikasi kata "Banjar".
+  static String banjarLabel(String raw) {
+    final t = raw.trim();
+    if (t.isEmpty) return '';
+    final lower = t.toLowerCase();
+    if (lower.startsWith('banjar ') || lower.startsWith('kantor ') || lower.startsWith('tps ')) {
+      return t;
+    }
+    return 'Banjar $t';
+  }
 }

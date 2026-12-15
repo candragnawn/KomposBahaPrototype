@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/app_typography.dart';
+import '../../../core/theme/card_theme.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../data/models/order_model.dart';
 import '../../providers/app_provider.dart';
@@ -62,7 +64,7 @@ class _DriverHistoryScreenState extends State<DriverHistoryScreen> {
       slivers: [
         KbSliverHeader(
           title: 'Riwayat Tugas',
-          subtitle: 'Tugas yang sudah Anda selesaikan',
+          subtitle: 'Rekap penjemputan selesai',
           userName: u.name,
           notifCount: app.unreadCount(u.id),
           onNotifTap: () => NotificationsScreen.open(context),
@@ -70,50 +72,46 @@ class _DriverHistoryScreenState extends State<DriverHistoryScreen> {
         SliverToBoxAdapter(
           child: KbResponsive(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: StatCard(
-                          icon: Icons.date_range_rounded,
-                          iconColor: AppColors.primary,
-                          iconBg: AppColors.primarySurface,
-                          value: '$weekCount',
-                          label: 'Tugas minggu ini',
+                  // Kartu ringkasan 3 metrik menyatu (ala blu)
+                  Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: AppCardTheme.card(),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+                      decoration: BoxDecoration(
+                        color: AppColors.primarySurface,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: IntrinsicHeight(
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: _HistoryStat(value: '$weekCount', label: 'Minggu ini'),
+                            ),
+                            const VerticalDivider(width: 1, thickness: 1, color: AppColors.primaryBorder),
+                            Expanded(
+                              child: _HistoryStat(value: '${Fmt.kg(weekKg)} kg', label: 'Kompos minggu'),
+                            ),
+                            const VerticalDivider(width: 1, thickness: 1, color: AppColors.primaryBorder),
+                            Expanded(
+                              child: _HistoryStat(value: '$monthCount', label: 'Bulan ${Fmt.monthShort(now.month)}'),
+                            ),
+                          ],
                         ),
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: StatCard(
-                          icon: Icons.scale_rounded,
-                          iconColor: AppColors.soil,
-                          iconBg: AppColors.soilLight,
-                          value: '${Fmt.kg(weekKg)} kg',
-                          label: 'Kompos minggu ini',
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: StatCard(
-                          icon: Icons.emoji_events_rounded,
-                          iconColor: AppColors.goldDark,
-                          iconBg: AppColors.goldLight,
-                          value: '$monthCount',
-                          label: 'Tugas ${Fmt.monthShort(now.month)}',
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 16),
                   KbFilterChips(
                     labels: const ['Semua', 'Berhasil', 'Gagal'],
                     index: _filter,
                     onChanged: (i) => setState(() => _filter = i),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 14),
                   if (filtered.isEmpty)
                     const EmptyState(
                       icon: Icons.history_rounded,
@@ -123,12 +121,42 @@ class _DriverHistoryScreenState extends State<DriverHistoryScreen> {
                   else
                     for (final o in filtered) ...[
                       OrderCard(order: o, showWarga: true, onTap: () => OrderDetailScreen.open(context, o.id)),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 10),
                     ],
                 ],
               ),
             ),
           ),
+        ),
+      ],
+    );
+  }
+}
+
+class _HistoryStat extends StatelessWidget {
+  final String value;
+  final String label;
+
+  const _HistoryStat({required this.value, required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          value,
+          style: AppTypography.titleLarge.copyWith(
+            fontFeatures: const [FontFeature.tabularFigures()],
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          label,
+          textAlign: TextAlign.center,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: AppTypography.bodySmall.copyWith(fontSize: 11.5),
         ),
       ],
     );

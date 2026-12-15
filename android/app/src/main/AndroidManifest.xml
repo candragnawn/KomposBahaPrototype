@@ -2,7 +2,7 @@
     <!-- Internet: untuk font Nunito (Google Fonts) & membuka WhatsApp/peta -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="Kompos Baha"
+        android:label="GoBaha"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

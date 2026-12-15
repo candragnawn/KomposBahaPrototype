@@ -43,7 +43,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       AppAssets.bg4,
       AppAssets.giftBox,
       'Kumpulkan poin, tukar hadiah',
-      'Setiap kilogram kompos jadi poin. Tukar poin dengan bibit, beras, atau hadiah lain di Kantor Desa.',
+      'Setiap kilogram kompos jadi poin. Tukar poin dengan sembako atau kebutuhan rumah tangga di Kantor Desa.',
     ),
   ];
 
@@ -98,11 +98,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     child: Column(
                       children: [
                         AspectRatio(
-                          aspectRatio: 1,
+                          aspectRatio: 1.08,
                           child: Container(
                             decoration: BoxDecoration(
-                              color: AppColors.primarySurface,
-                              borderRadius: BorderRadius.circular(32),
+                              color: AppColors.white,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(color: AppColors.border),
                             ),
                             clipBehavior: Clip.antiAlias,
                             child: KbImage(
@@ -114,13 +115,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 28),
+                        const SizedBox(height: 24),
                         Text(s.title, textAlign: TextAlign.center, style: AppTypography.displayMedium),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 10),
                         Text(
                           s.body,
                           textAlign: TextAlign.center,
-                          style: AppTypography.bodyLarge.copyWith(color: AppColors.muted),
+                          style: AppTypography.bodyMedium.copyWith(color: AppColors.muted),
                         ),
                       ],
                     ),
@@ -134,11 +135,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 for (int i = 0; i < _slides.length; i++)
                   AnimatedContainer(
                     duration: const Duration(milliseconds: 250),
-                    margin: const EdgeInsets.symmetric(horizontal: 4),
-                    width: i == _page ? 28 : 10,
-                    height: 10,
+                    margin: const EdgeInsets.symmetric(horizontal: 3),
+                    width: i == _page ? 20 : 6,
+                    height: 6,
                     decoration: BoxDecoration(
-                      color: i == _page ? AppColors.primary : AppColors.sage,
+                      color: i == _page ? AppColors.primary : AppColors.border,
                       borderRadius: BorderRadius.circular(99),
                     ),
                   ),

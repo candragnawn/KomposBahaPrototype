@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_spacing.dart';
 import '../../../core/constants/app_typography.dart';
+import 'kb_icons.dart';
 
 enum KbButtonVariant { primary, secondary, danger, gold, ghost, soft }
 
@@ -34,29 +35,29 @@ class KbButton extends StatelessWidget {
     final (Color bg, Color fg, Color? border) = switch (variant) {
       KbButtonVariant.primary => (AppColors.primary, AppColors.white, null),
       KbButtonVariant.secondary => (AppColors.white, AppColors.primary, AppColors.primary),
-      KbButtonVariant.danger => (AppColors.errorLight, AppColors.error, AppColors.error.withValues(alpha: 0.35)),
+      KbButtonVariant.danger => (AppColors.white, AppColors.error, AppColors.border),
       KbButtonVariant.gold => (AppColors.gold, AppColors.dark, null),
       KbButtonVariant.ghost => (Colors.transparent, AppColors.primary, null),
       KbButtonVariant.soft => (AppColors.primarySurface, AppColors.primaryDark, null),
     };
 
-    final height = compact ? 46.0 : AppSpacing.buttonHeight;
+    final height = compact ? 38.0 : AppSpacing.buttonHeight;
     final textStyle = (compact ? AppTypography.buttonSmall : AppTypography.button)
         .copyWith(color: disabled ? AppColors.muted : fg);
 
     final content = loading
         ? SizedBox(
-            width: 24,
-            height: 24,
-            child: CircularProgressIndicator(strokeWidth: 2.6, color: fg),
+            width: 18,
+            height: 18,
+            child: CircularProgressIndicator(strokeWidth: 2.2, color: fg),
           )
         : Row(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if (icon != null) ...[
-                Icon(icon, size: compact ? 20 : 24, color: disabled ? AppColors.muted : fg),
-                const SizedBox(width: 10),
+                Icon(icon, size: compact ? 16 : 18, color: disabled ? AppColors.muted : fg),
+                const SizedBox(width: 6),
               ],
               Flexible(
                 child: Text(
@@ -72,9 +73,9 @@ class KbButton extends StatelessWidget {
 
     final button = Material(
       color: disabled && variant != KbButtonVariant.ghost ? AppColors.disabled : bg,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(8),
       child: InkWell(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(8),
         onTap: disabled
             ? null
             : () {
@@ -83,12 +84,15 @@ class KbButton extends StatelessWidget {
               },
         child: Container(
           constraints: BoxConstraints(minHeight: height),
-          padding: EdgeInsets.symmetric(horizontal: compact ? 16 : 20, vertical: 10),
+          padding: EdgeInsets.symmetric(horizontal: compact ? 12 : 16, vertical: 8),
           decoration: border == null || disabled
               ? null
               : BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: border, width: 2),
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(
+                    color: border,
+                    width: variant == KbButtonVariant.secondary ? 1.5 : 1,
+                  ),
                 ),
           alignment: Alignment.center,
           child: content,
@@ -100,12 +104,14 @@ class KbButton extends StatelessWidget {
   }
 }
 
-/// Tombol ikon kotak membulat (ala CulTask).
+/// Tombol ikon bersih dengan border tipis 1px (tanpa shadow blur).
 class KbIconButton extends StatelessWidget {
   final IconData icon;
+  final KbIconType? svgIcon;
   final VoidCallback? onTap;
   final Color color;
   final Color background;
+  final Color? borderColor;
   final bool showDot;
   final String? tooltip;
   final double size;
@@ -113,12 +119,14 @@ class KbIconButton extends StatelessWidget {
   const KbIconButton({
     super.key,
     required this.icon,
+    this.svgIcon,
     this.onTap,
     this.color = AppColors.dark,
-    this.background = AppColors.white,
+    this.background = AppColors.surface,
+    this.borderColor,
     this.showDot = false,
     this.tooltip,
-    this.size = 48,
+    this.size = 36,
   });
 
   @override
@@ -131,30 +139,27 @@ class KbIconButton extends StatelessWidget {
         height: size,
         decoration: BoxDecoration(
           color: background,
-          borderRadius: BorderRadius.circular(14),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.primary.withValues(alpha: 0.12),
-              blurRadius: 10,
-              offset: const Offset(0, 3),
-            ),
-          ],
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: borderColor ?? AppColors.border, width: 1),
         ),
         child: Stack(
           alignment: Alignment.center,
           children: [
-            Icon(icon, color: color, size: 26),
+            if (svgIcon != null)
+              KbIcon(svgIcon!, color: color, size: 18, filled: false)
+            else
+              Icon(icon, color: color, size: 18),
             if (showDot)
               Positioned(
-                top: 10,
-                right: 10,
+                top: 6,
+                right: 6,
                 child: Container(
-                  width: 10,
-                  height: 10,
+                  width: 7,
+                  height: 7,
                   decoration: BoxDecoration(
                     color: AppColors.error,
                     shape: BoxShape.circle,
-                    border: Border.all(color: Colors.white, width: 1.5),
+                    border: Border.all(color: Colors.white, width: 1.2),
                   ),
                 ),
               ),

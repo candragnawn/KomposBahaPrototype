@@ -4,6 +4,7 @@ import '../../../core/utils/formatters.dart';
 import '../../../data/models/order_model.dart';
 import '../../providers/app_provider.dart';
 import '../../widgets/common/kb_bottom_nav.dart';
+import '../../widgets/common/kb_icons.dart';
 import '../common/profile_screen.dart';
 import '../shell/role_shell.dart';
 import 'driver_history_screen.dart';
@@ -24,11 +25,22 @@ class DriverShell extends StatelessWidget {
         KbNavItem(
           activeIcon: Icons.local_shipping_rounded,
           inactiveIcon: Icons.local_shipping_outlined,
+          svgIcon: KbIconType.truck,
           label: 'Tugas',
           badge: pendingCount,
         ),
-        const KbNavItem(activeIcon: Icons.history_rounded, inactiveIcon: Icons.history_outlined, label: 'Riwayat'),
-        const KbNavItem(activeIcon: Icons.person_rounded, inactiveIcon: Icons.person_outline_rounded, label: 'Profil'),
+        const KbNavItem(
+          activeIcon: Icons.history_rounded,
+          inactiveIcon: Icons.history_outlined,
+          svgIcon: KbIconType.history,
+          label: 'Riwayat',
+        ),
+        const KbNavItem(
+          activeIcon: Icons.person_rounded,
+          inactiveIcon: Icons.person_outline_rounded,
+          svgIcon: KbIconType.user,
+          label: 'Profil',
+        ),
       ],
       pages: const [DriverTasksScreen(), DriverHistoryScreen(), _DriverProfile()],
     );

@@ -44,7 +44,7 @@ class _WargaHistoryScreenState extends State<WargaHistoryScreen> {
         SliverToBoxAdapter(
           child: KbResponsive(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -88,7 +88,7 @@ class _WargaHistoryScreenState extends State<WargaHistoryScreen> {
           title: 'Belum ada setoran',
           message: all.isEmpty ? 'Ayo setor kompos pertama Anda!' : 'Tidak ada setoran pada kategori ini.',
           actionLabel: all.isEmpty ? 'Setor kompos' : null,
-          onAction: () => shell?.goTo(1),
+          onAction: () => shell?.goTo(2),
         )
       else
         for (final o in filtered) ...[
@@ -110,37 +110,11 @@ class _WargaHistoryScreenState extends State<WargaHistoryScreen> {
       }
     }
     return [
-      Row(
-        children: [
-          Expanded(
-            child: StatCard(
-              icon: Icons.south_west_rounded,
-              iconColor: AppColors.success,
-              iconBg: AppColors.successLight,
-              value: '+${Fmt.number(inSum)}',
-              label: 'Poin masuk',
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: StatCard(
-              icon: Icons.north_east_rounded,
-              iconColor: AppColors.error,
-              iconBg: AppColors.errorLight,
-              value: '−${Fmt.number(outSum)}',
-              label: 'Poin keluar',
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: StatCard(
-              icon: Icons.account_balance_wallet_rounded,
-              iconColor: AppColors.goldDark,
-              iconBg: AppColors.goldLight,
-              value: Fmt.number(u.points),
-              label: 'Saldo',
-            ),
-          ),
+      KbMetricStrip(
+        items: [
+          KbMetricItem(value: '+${Fmt.number(inSum)}', label: 'Poin masuk', valueColor: AppColors.success),
+          KbMetricItem(value: '−${Fmt.number(outSum)}', label: 'Poin keluar', valueColor: AppColors.error),
+          KbMetricItem(value: Fmt.number(u.points), label: 'Saldo'),
         ],
       ),
       const SizedBox(height: 16),
@@ -158,11 +132,11 @@ class _WargaHistoryScreenState extends State<WargaHistoryScreen> {
               child: Row(
                 children: [
                   Container(
-                    width: 46,
-                    height: 46,
+                    width: 40,
+                    height: 40,
                     decoration: BoxDecoration(
                       color: e.delta >= 0 ? AppColors.successLight : AppColors.errorLight,
-                      borderRadius: BorderRadius.circular(13),
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     child: Icon(
                       switch (e.type) {
@@ -171,6 +145,7 @@ class _WargaHistoryScreenState extends State<WargaHistoryScreen> {
                         'refund' => Icons.undo_rounded,
                         _ => Icons.edit_note_rounded,
                       },
+                      size: 20,
                       color: e.delta >= 0 ? AppColors.success : AppColors.error,
                     ),
                   ),
@@ -204,7 +179,7 @@ class _WargaHistoryScreenState extends State<WargaHistoryScreen> {
           title: 'Belum pernah menukar hadiah',
           message: 'Kumpulkan poin dan tukar dengan hadiah menarik.',
           actionLabel: 'Lihat hadiah',
-          onAction: () => ShellScope.maybeOf(context)?.goTo(2),
+          onAction: () => ShellScope.maybeOf(context)?.goTo(3),
         ),
       ];
     }
@@ -215,10 +190,10 @@ class _WargaHistoryScreenState extends State<WargaHistoryScreen> {
           child: Row(
             children: [
               Container(
-                width: 50,
-                height: 50,
-                decoration: BoxDecoration(color: r.status.background, borderRadius: BorderRadius.circular(14)),
-                child: Icon(Icons.confirmation_number_rounded, color: r.status.color),
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(color: r.status.background, borderRadius: BorderRadius.circular(10)),
+                child: Icon(Icons.confirmation_number_outlined, color: r.status.color, size: 21),
               ),
               const SizedBox(width: 14),
               Expanded(

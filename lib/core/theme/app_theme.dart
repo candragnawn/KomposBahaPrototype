@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../constants/app_colors.dart';
 
-/// KOMPOS BAHA Theme Configuration (struktur mengikuti CulTask)
+/// KOMPOS BAHA Theme Configuration — compact, bersih, dan modern ala Shopee UI.
 class AppTheme {
   AppTheme._();
 
@@ -15,7 +15,7 @@ class AppTheme {
 
     return base.copyWith(
       scaffoldBackgroundColor: AppColors.surface,
-      textTheme: GoogleFonts.nunitoTextTheme(base.textTheme).apply(
+      textTheme: GoogleFonts.plusJakartaSansTextTheme(base.textTheme).apply(
         bodyColor: AppColors.dark,
         displayColor: AppColors.dark,
       ),
@@ -30,12 +30,12 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         shadowColor: AppColors.border,
         systemOverlayStyle: SystemUiOverlayStyle.dark,
-        titleTextStyle: GoogleFonts.nunito(
-          fontSize: 20,
-          fontWeight: FontWeight.w800,
+        titleTextStyle: GoogleFonts.plusJakartaSans(
+          fontSize: 15.5,
+          fontWeight: FontWeight.w600,
           color: AppColors.dark,
         ),
-        iconTheme: const IconThemeData(color: AppColors.primary, size: 26),
+        iconTheme: const IconThemeData(color: AppColors.dark, size: 20),
       ),
 
       // ─── Elevated Button ────────────────────────────────────────────
@@ -46,9 +46,9 @@ class AppTheme {
           disabledBackgroundColor: AppColors.disabled,
           disabledForegroundColor: AppColors.muted,
           elevation: 0,
-          minimumSize: const Size(64, 58),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          textStyle: GoogleFonts.nunito(fontSize: 18, fontWeight: FontWeight.w800),
+          minimumSize: const Size(64, 44),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          textStyle: GoogleFonts.plusJakartaSans(fontSize: 13.5, fontWeight: FontWeight.w600),
         ),
       ),
 
@@ -56,10 +56,10 @@ class AppTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.primary,
-          side: const BorderSide(color: AppColors.primary, width: 2),
-          minimumSize: const Size(64, 58),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          textStyle: GoogleFonts.nunito(fontSize: 18, fontWeight: FontWeight.w800),
+          side: const BorderSide(color: AppColors.primary, width: 1.5),
+          minimumSize: const Size(64, 44),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          textStyle: GoogleFonts.plusJakartaSans(fontSize: 13.5, fontWeight: FontWeight.w600),
         ),
       ),
 
@@ -67,8 +67,8 @@ class AppTheme {
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: AppColors.primary,
-          minimumSize: const Size(48, 48),
-          textStyle: GoogleFonts.nunito(fontSize: 16, fontWeight: FontWeight.w700),
+          minimumSize: const Size(44, 38),
+          textStyle: GoogleFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w600),
         ),
       ),
 
@@ -76,38 +76,38 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.white,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: AppColors.border, width: 1.5),
+          borderRadius: BorderRadius.circular(8),
+          borderSide: const BorderSide(color: AppColors.border, width: 1),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: AppColors.border, width: 1.5),
+          borderRadius: BorderRadius.circular(8),
+          borderSide: const BorderSide(color: AppColors.border, width: 1),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: AppColors.primary, width: 2),
+          borderRadius: BorderRadius.circular(8),
+          borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: AppColors.error, width: 1.5),
+          borderRadius: BorderRadius.circular(8),
+          borderSide: const BorderSide(color: AppColors.error, width: 1),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: AppColors.error, width: 2),
+          borderRadius: BorderRadius.circular(8),
+          borderSide: const BorderSide(color: AppColors.error, width: 1.5),
         ),
-        hintStyle: GoogleFonts.nunito(
-          fontSize: 16,
+        hintStyle: GoogleFonts.plusJakartaSans(
+          fontSize: 12.5,
           color: AppColors.mutedLight,
+          fontWeight: FontWeight.w400,
+        ),
+        errorStyle: GoogleFonts.plusJakartaSans(
+          fontSize: 11.5,
+          color: AppColors.error,
           fontWeight: FontWeight.w500,
         ),
-        errorStyle: GoogleFonts.nunito(
-          fontSize: 14,
-          color: AppColors.error,
-          fontWeight: FontWeight.w600,
-        ),
-        prefixIconColor: AppColors.primary,
+        prefixIconColor: AppColors.muted,
       ),
 
       // ─── Card ───────────────────────────────────────────────────────
@@ -115,7 +115,7 @@ class AppTheme {
         color: AppColors.white,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(10),
           side: const BorderSide(color: AppColors.border, width: 1),
         ),
         margin: EdgeInsets.zero,
@@ -125,17 +125,17 @@ class AppTheme {
       dialogTheme: DialogThemeData(
         backgroundColor: AppColors.white,
         surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        titleTextStyle: GoogleFonts.nunito(
-          fontSize: 20,
-          fontWeight: FontWeight.w800,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        titleTextStyle: GoogleFonts.plusJakartaSans(
+          fontSize: 15.5,
+          fontWeight: FontWeight.w600,
           color: AppColors.dark,
         ),
-        contentTextStyle: GoogleFonts.nunito(
-          fontSize: 16,
-          fontWeight: FontWeight.w500,
-          color: AppColors.dark,
-          height: 1.5,
+        contentTextStyle: GoogleFonts.plusJakartaSans(
+          fontSize: 13,
+          fontWeight: FontWeight.w400,
+          color: AppColors.muted,
+          height: 1.45,
         ),
       ),
 
@@ -145,20 +145,20 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         showDragHandle: true,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
         ),
       ),
 
       // ─── Chip ───────────────────────────────────────────────────────
       chipTheme: ChipThemeData(
         backgroundColor: AppColors.primarySurface,
-        labelStyle: GoogleFonts.nunito(
-          fontSize: 14,
-          fontWeight: FontWeight.w700,
-          color: AppColors.primary,
+        labelStyle: GoogleFonts.plusJakartaSans(
+          fontSize: 11.5,
+          fontWeight: FontWeight.w600,
+          color: AppColors.primaryDark,
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(99)),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
         side: BorderSide.none,
       ),
 
@@ -177,13 +177,13 @@ class AppTheme {
       // ─── SnackBar ───────────────────────────────────────────────────
       snackBarTheme: SnackBarThemeData(
         backgroundColor: AppColors.dark,
-        contentTextStyle: GoogleFonts.nunito(
-          fontSize: 16,
-          fontWeight: FontWeight.w700,
+        contentTextStyle: GoogleFonts.plusJakartaSans(
+          fontSize: 13,
+          fontWeight: FontWeight.w500,
           color: AppColors.white,
         ),
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
     );
   }

@@ -5,6 +5,7 @@ import '../../../core/utils/formatters.dart';
 import '../../../data/models/reward_model.dart';
 import '../../providers/app_provider.dart';
 import '../../widgets/common/kb_bottom_nav.dart';
+import '../../widgets/common/kb_icons.dart';
 import '../../widgets/common/kb_widgets.dart';
 import '../common/announcements_screen.dart';
 import '../common/profile_screen.dart';
@@ -29,22 +30,43 @@ class WargaShell extends StatelessWidget {
 
     return RoleShell(
       items: [
-        const KbNavItem(activeIcon: Icons.home_rounded, inactiveIcon: Icons.home_outlined, label: 'Beranda'),
-        const KbNavItem(activeIcon: Icons.add_circle_rounded, inactiveIcon: Icons.add_circle_outline_rounded, label: 'Setor'),
+        const KbNavItem(
+          activeIcon: Icons.home_rounded,
+          inactiveIcon: Icons.home_outlined,
+          svgIcon: KbIconType.home,
+          label: 'Beranda',
+        ),
+        const KbNavItem(
+          activeIcon: Icons.receipt_long_rounded,
+          inactiveIcon: Icons.receipt_long_outlined,
+          svgIcon: KbIconType.history,
+          label: 'Riwayat',
+        ),
+        const KbNavItem(
+          activeIcon: Icons.recycling_rounded,
+          inactiveIcon: Icons.recycling_rounded,
+          label: 'Setor',
+          isFeatured: true,
+        ),
         KbNavItem(
           activeIcon: Icons.card_giftcard_rounded,
           inactiveIcon: Icons.card_giftcard_outlined,
+          svgIcon: KbIconType.gift,
           label: 'Hadiah',
           badge: redemptionsWaiting,
         ),
-        const KbNavItem(activeIcon: Icons.receipt_long_rounded, inactiveIcon: Icons.receipt_long_outlined, label: 'Riwayat'),
-        const KbNavItem(activeIcon: Icons.person_rounded, inactiveIcon: Icons.person_outline_rounded, label: 'Profil'),
+        const KbNavItem(
+          activeIcon: Icons.person_rounded,
+          inactiveIcon: Icons.person_outline_rounded,
+          svgIcon: KbIconType.user,
+          label: 'Profil',
+        ),
       ],
       pages: const [
         WargaHomeScreen(),
+        WargaHistoryScreen(),
         SetorScreen(),
         RewardsScreen(),
-        WargaHistoryScreen(),
         _WargaProfile(),
       ],
     );

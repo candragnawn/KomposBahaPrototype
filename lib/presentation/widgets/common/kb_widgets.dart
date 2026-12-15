@@ -100,7 +100,7 @@ class KbCard extends StatelessWidget {
   const KbCard({
     super.key,
     required this.child,
-    this.padding = const EdgeInsets.all(18),
+    this.padding = const EdgeInsets.all(12),
     this.onTap,
     this.color,
     this.borderColor,
@@ -137,7 +137,7 @@ class SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.only(bottom: 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -146,21 +146,21 @@ class SectionHeader extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  style: AppTypography.titleLarge.copyWith(letterSpacing: -0.3),
+                  style: AppTypography.titleMedium.copyWith(letterSpacing: -0.2),
                 ),
               ),
               if (actionLabel != null)
                 InkWell(
                   onTap: onAction,
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(6),
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(actionLabel!, style: AppTypography.labelLarge),
+                        Text(actionLabel!, style: AppTypography.labelMedium),
                         const SizedBox(width: 2),
-                        const Icon(Icons.chevron_right_rounded, color: AppColors.primary, size: 22),
+                        const Icon(Icons.chevron_right_rounded, color: AppColors.primary, size: 18),
                       ],
                     ),
                   ),
@@ -168,7 +168,7 @@ class SectionHeader extends StatelessWidget {
             ],
           ),
           if (subtitle != null) ...[
-            const SizedBox(height: 2),
+            const SizedBox(height: 1),
             Text(subtitle!, style: AppTypography.bodySmall),
           ],
         ],
@@ -197,23 +197,26 @@ class EmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
-      decoration: AppCardTheme.tinted(color: AppColors.white, borderColor: AppColors.border),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+      decoration: AppCardTheme.card(),
       child: Column(
         children: [
           Container(
-            width: 76,
-            height: 76,
-            decoration: const BoxDecoration(color: AppColors.primarySurface, shape: BoxShape.circle),
-            child: Icon(icon, size: 38, color: AppColors.primary),
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: AppColors.primarySurface,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Icon(icon, size: 20, color: AppColors.primary),
           ),
-          const SizedBox(height: 16),
-          Text(title, style: AppTypography.titleMedium, textAlign: TextAlign.center),
-          const SizedBox(height: 6),
-          Text(message, style: AppTypography.bodyMedium.copyWith(color: AppColors.muted), textAlign: TextAlign.center),
+          const SizedBox(height: 10),
+          Text(title, style: AppTypography.titleSmall, textAlign: TextAlign.center),
+          const SizedBox(height: 3),
+          Text(message, style: AppTypography.bodySmall, textAlign: TextAlign.center),
           if (actionLabel != null) ...[
-            const SizedBox(height: 20),
-            KbButton(label: actionLabel!, onPressed: onAction, expand: false),
+            const SizedBox(height: 12),
+            KbButton(label: actionLabel!, compact: true, onPressed: onAction, expand: false),
           ],
         ],
       ),
@@ -233,21 +236,21 @@ class StatusPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(99)),
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(5)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (icon != null) ...[
-            Icon(icon, size: 16, color: color),
-            const SizedBox(width: 6),
+            Icon(icon, size: 12, color: color),
+            const SizedBox(width: 4),
           ],
           Flexible(
             child: Text(
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppTypography.labelMedium.copyWith(color: color),
+              style: AppTypography.labelSmall.copyWith(color: color),
             ),
           ),
         ],
@@ -268,19 +271,19 @@ class InfoRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (icon != null) ...[
-            Icon(icon, size: 22, color: AppColors.primary),
-            const SizedBox(width: 10),
+            Icon(icon, size: 17, color: AppColors.primary),
+            const SizedBox(width: 8),
           ],
           Expanded(
             flex: 4,
-            child: Text(label, style: AppTypography.bodyMedium.copyWith(color: AppColors.muted)),
+            child: Text(label, style: AppTypography.bodySmall),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 10),
           Expanded(
             flex: 5,
             child: Text(
@@ -316,37 +319,128 @@ class StatCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
+    return Container(
+      decoration: AppCardTheme.statsCard(),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(AppCardTheme.radiusMedium),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 32,
+                  height: 32,
+                  decoration: BoxDecoration(
+                    color: AppColors.primarySurface,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Icon(icon, color: AppColors.primary, size: 17),
+                ),
+                const SizedBox(height: 10),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    value,
+                    style: AppTypography.titleLarge.copyWith(
+                      letterSpacing: -0.3,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  label,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.bodySmall.copyWith(fontSize: 11.5),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Item metrik untuk [KbMetricStrip].
+class KbMetricItem {
+  final String label;
+  final String value;
+  final Color? valueColor;
+  final VoidCallback? onTap;
+
+  const KbMetricItem({
+    required this.label,
+    required this.value,
+    this.valueColor,
+    this.onTap,
+  });
+}
+
+/// Kartu ringkasan multi-metrik menyatu ala blu (flat 1px border + panel dalam lembut).
+class KbMetricStrip extends StatelessWidget {
+  final List<KbMetricItem> items;
+
+  const KbMetricStrip({super.key, required this.items});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(10),
+      decoration: AppCardTheme.card(),
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 14),
-        decoration: AppCardTheme.statsCard(),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: 42,
-              height: 42,
-              decoration: BoxDecoration(color: iconBg, borderRadius: BorderRadius.circular(12)),
-              child: Icon(icon, color: iconColor, size: 24),
-            ),
-            const SizedBox(height: 10),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Text(
-                value,
-                style: AppTypography.titleLarge.copyWith(letterSpacing: -0.3),
-              ),
-            ),
-            const SizedBox(height: 2),
-            Text(
-              label,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: AppTypography.bodySmall,
-            ),
-          ],
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+        decoration: BoxDecoration(
+          color: AppColors.primarySurface,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: IntrinsicHeight(
+          child: Row(
+            children: [
+              for (int i = 0; i < items.length; i++) ...[
+                if (i > 0)
+                  const VerticalDivider(width: 1, thickness: 1, color: AppColors.primaryBorder),
+                Expanded(
+                  child: InkWell(
+                    onTap: items[i].onTap,
+                    borderRadius: BorderRadius.circular(6),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              items[i].value,
+                              style: AppTypography.titleMedium.copyWith(
+                                color: items[i].valueColor ?? AppColors.dark,
+                                fontFeatures: const [FontFeature.tabularFigures()],
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            items[i].label,
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTypography.bodySmall.copyWith(fontSize: 10.5),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
         ),
       ),
     );
@@ -397,12 +491,12 @@ class KbTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 18),
+      padding: const EdgeInsets.only(bottom: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(label, style: AppTypography.titleSmall),
-          const SizedBox(height: 8),
+          const SizedBox(height: 5),
           TextFormField(
             controller: controller,
             validator: validator,
@@ -415,13 +509,14 @@ class KbTextField extends StatelessWidget {
             onChanged: onChanged,
             textInputAction: textInputAction,
             textCapitalization: textCapitalization,
-            style: AppTypography.bodyLarge,
+            textAlignVertical: maxLines > 1 ? TextAlignVertical.top : TextAlignVertical.center,
+            style: AppTypography.bodyMedium,
             decoration: InputDecoration(
               hintText: hint,
               helperText: helper,
               helperMaxLines: 3,
               helperStyle: AppTypography.bodySmall,
-              prefixIcon: prefixIcon == null ? null : Icon(prefixIcon, size: 24),
+              prefixIcon: (prefixIcon == null || maxLines > 1) ? null : Icon(prefixIcon, size: 18),
               suffixIcon: suffix,
               counterText: '',
             ),
@@ -460,21 +555,21 @@ class ChoiceTile extends StatelessWidget {
       child: GestureDetector(
         onTap: enabled ? onTap : null,
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          duration: const Duration(milliseconds: 160),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
           decoration: BoxDecoration(
             color: !enabled ? AppColors.sageLight : (selected ? AppColors.primarySurface : AppColors.white),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(8),
             border: Border.all(
               color: selected ? AppColors.primary : AppColors.border,
-              width: selected ? 2.2 : 1.5,
+              width: selected ? 1.5 : 1,
             ),
           ),
           child: Row(
             children: [
               if (icon != null) ...[
-                Icon(icon, color: selected ? AppColors.primary : AppColors.muted, size: 26),
-                const SizedBox(width: 12),
+                Icon(icon, color: selected ? AppColors.primary : AppColors.muted, size: 18),
+                const SizedBox(width: 8),
               ],
               Expanded(
                 child: Column(
@@ -482,7 +577,7 @@ class ChoiceTile extends StatelessWidget {
                   children: [
                     Text(label, style: AppTypography.titleSmall.copyWith(color: fg)),
                     if (description != null) ...[
-                      const SizedBox(height: 2),
+                      const SizedBox(height: 1),
                       Text(description!, style: AppTypography.bodySmall),
                     ],
                   ],
@@ -492,7 +587,7 @@ class ChoiceTile extends StatelessWidget {
               Icon(
                 selected ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
                 color: selected ? AppColors.primary : AppColors.disabled,
-                size: 28,
+                size: 18,
               ),
             ],
           ),
@@ -529,14 +624,14 @@ class KbSelectField<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final v = value;
     return Padding(
-      padding: const EdgeInsets.only(bottom: 18),
+      padding: const EdgeInsets.only(bottom: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(label, style: AppTypography.titleSmall),
-          const SizedBox(height: 8),
+          const SizedBox(height: 5),
           InkWell(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(8),
             onTap: () async {
               final picked = await showOptionSheet<T>(
                 context: context,
@@ -548,27 +643,27 @@ class KbSelectField<T> extends StatelessWidget {
               if (picked != null) onChanged(picked);
             },
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 17),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
               decoration: BoxDecoration(
                 color: AppColors.white,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: errorText != null ? AppColors.error : AppColors.border, width: 1.5),
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: errorText != null ? AppColors.error : AppColors.border, width: 1),
               ),
               child: Row(
                 children: [
                   if (icon != null) ...[
-                    Icon(icon, color: AppColors.primary, size: 24),
-                    const SizedBox(width: 12),
+                    Icon(icon, color: AppColors.primary, size: 18),
+                    const SizedBox(width: 10),
                   ],
                   Expanded(
                     child: Text(
                       v == null ? hint : labelOf(v),
-                      style: AppTypography.bodyLarge.copyWith(
+                      style: AppTypography.bodyMedium.copyWith(
                         color: v == null ? AppColors.mutedLight : AppColors.dark,
                       ),
                     ),
                   ),
-                  const Icon(Icons.keyboard_arrow_down_rounded, color: AppColors.primary, size: 28),
+                  const Icon(Icons.keyboard_arrow_down_rounded, color: AppColors.primary, size: 20),
                 ],
               ),
             ),
@@ -837,7 +932,7 @@ void showKbSnack(BuildContext context, String message, {bool error = false}) {
     );
 }
 
-/// Segmented tab besar (pengganti TabBar kecil).
+/// Segmented tab bersih (tanpa blur shadow & radius berlebih).
 class KbSegmented extends StatelessWidget {
   final List<String> labels;
   final int index;
@@ -848,10 +943,11 @@ class KbSegmented extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(5),
+      padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
-        color: AppColors.sageLight,
-        borderRadius: BorderRadius.circular(16),
+        color: AppColors.primarySurface,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: AppColors.border, width: 1),
       ),
       child: Row(
         children: [
@@ -861,14 +957,12 @@ class KbSegmented extends StatelessWidget {
                 onTap: () => onChanged(i),
                 behavior: HitTestBehavior.opaque,
                 child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+                  duration: const Duration(milliseconds: 160),
+                  padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 4),
                   decoration: BoxDecoration(
                     color: i == index ? AppColors.white : Colors.transparent,
-                    borderRadius: BorderRadius.circular(12),
-                    boxShadow: i == index
-                        ? [BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 8, offset: const Offset(0, 2))]
-                        : null,
+                    borderRadius: BorderRadius.circular(6),
+                    border: i == index ? Border.all(color: AppColors.border, width: 1) : null,
                   ),
                   alignment: Alignment.center,
                   child: Text(
@@ -876,7 +970,7 @@ class KbSegmented extends StatelessWidget {
                     textAlign: TextAlign.center,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTypography.titleSmall.copyWith(
+                    style: AppTypography.labelMedium.copyWith(
                       color: i == index ? AppColors.primaryDark : AppColors.muted,
                     ),
                   ),
@@ -889,7 +983,7 @@ class KbSegmented extends StatelessWidget {
   }
 }
 
-/// Chip filter horizontal.
+/// Chip filter horizontal — kotak compact radius 6px.
 class KbFilterChips extends StatelessWidget {
   final List<String> labels;
   final int index;
@@ -900,27 +994,27 @@ class KbFilterChips extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 46,
+      height: 32,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: labels.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 8),
+        separatorBuilder: (_, _) => const SizedBox(width: 6),
         itemBuilder: (_, i) {
           final sel = i == index;
           return GestureDetector(
             onTap: () => onChanged(i),
             child: AnimatedContainer(
-              duration: const Duration(milliseconds: 180),
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              duration: const Duration(milliseconds: 160),
+              padding: const EdgeInsets.symmetric(horizontal: 12),
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: sel ? AppColors.primary : AppColors.white,
-                borderRadius: BorderRadius.circular(99),
-                border: Border.all(color: sel ? AppColors.primary : AppColors.border, width: 1.5),
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: sel ? AppColors.primary : AppColors.border, width: 1),
               ),
               child: Text(
                 labels[i],
-                style: AppTypography.labelLarge.copyWith(color: sel ? AppColors.white : AppColors.dark),
+                style: AppTypography.labelMedium.copyWith(color: sel ? AppColors.white : AppColors.dark),
               ),
             ),
           );
@@ -968,13 +1062,13 @@ class InfoBanner extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: background,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(color: color.withValues(alpha: 0.25)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: color, size: 26),
+          Icon(icon, color: color, size: 20),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -1020,33 +1114,39 @@ class KbMenuTile extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         child: Row(
           children: [
             Container(
-              width: 46,
-              height: 46,
-              decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(13)),
-              child: Icon(icon, color: color, size: 24),
+              width: 32,
+              height: 32,
+              decoration: BoxDecoration(
+                color: AppColors.primarySurface,
+                borderRadius: BorderRadius.circular(7),
+              ),
+              child: Icon(icon, color: AppColors.primary, size: 17),
             ),
-            const SizedBox(width: 14),
+            const SizedBox(width: 10),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(title, style: AppTypography.titleSmall),
-                  if (subtitle != null) Text(subtitle!, style: AppTypography.bodySmall),
+                  if (subtitle != null) ...[
+                    const SizedBox(height: 1),
+                    Text(subtitle!, style: AppTypography.bodySmall),
+                  ],
                 ],
               ),
             ),
             if (badge > 0)
               Container(
                 margin: const EdgeInsets.only(right: 6),
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
-                decoration: BoxDecoration(color: AppColors.error, borderRadius: BorderRadius.circular(99)),
-                child: Text('$badge', style: AppTypography.labelMedium.copyWith(color: Colors.white)),
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                decoration: BoxDecoration(color: AppColors.error, borderRadius: BorderRadius.circular(5)),
+                child: Text('$badge', style: AppTypography.labelSmall.copyWith(color: Colors.white)),
               ),
-            trailing ?? const Icon(Icons.chevron_right_rounded, color: AppColors.mutedLight, size: 28),
+            trailing ?? const Icon(Icons.chevron_right_rounded, color: AppColors.mutedLight, size: 18),
           ],
         ),
       ),
@@ -1069,7 +1169,7 @@ class KbMenuGroup extends StatelessWidget {
         child: Column(
           children: [
             for (int i = 0; i < children.length; i++) ...[
-              if (i > 0) const Divider(indent: 76),
+              if (i > 0) const Divider(indent: 54),
               children[i],
             ],
           ],

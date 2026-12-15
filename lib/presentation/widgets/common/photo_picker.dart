@@ -104,24 +104,24 @@ class PhotoPickerTile extends StatelessWidget {
           else
             InkWell(
               onTap: () => _choose(context),
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(12),
               child: Container(
-                height: 150,
+                height: 136,
                 width: double.infinity,
                 decoration: BoxDecoration(
                   color: AppColors.primarySurface,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: errorText != null ? AppColors.error : AppColors.primaryLight,
-                    width: 2,
+                    color: errorText != null ? AppColors.error : AppColors.primaryBorder,
+                    width: errorText != null ? 1.5 : 1,
                   ),
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.add_a_photo_rounded, size: 44, color: AppColors.primary),
+                    const Icon(Icons.add_a_photo_outlined, size: 32, color: AppColors.primary),
                     const SizedBox(height: 8),
-                    Text('Ketuk untuk ambil foto', style: AppTypography.titleSmall.copyWith(color: AppColors.primary)),
+                    Text('Ketuk untuk ambil foto', style: AppTypography.titleSmall.copyWith(color: AppColors.primaryDark)),
                   ],
                 ),
               ),

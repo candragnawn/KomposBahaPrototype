@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -6,6 +7,7 @@ import '../../../core/constants/app_typography.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/utils/validators.dart';
 import '../../../data/models/order_model.dart';
+import '../../../data/models/settings_model.dart';
 import '../../../data/models/user_model.dart';
 import '../../providers/app_provider.dart';
 import '../../widgets/common/custom_button.dart';
@@ -386,9 +388,21 @@ class _QuotaSettingsScreenState extends State<QuotaSettingsScreen> {
             if (isAdmin) ...[
               const SizedBox(height: 28),
               const SectionHeader(title: 'Data desa'),
-              Text('Daftar banjar', style: AppTypography.titleSmall),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text('Daftar Banjar Dinas (${_banjars.length} banjar)', style: AppTypography.titleSmall),
+                  ),
+                  if (!listEquals(_banjars, AppSettings.defaultBanjars))
+                    TextButton.icon(
+                      onPressed: () => setState(() => _banjars = [...AppSettings.defaultBanjars]),
+                      icon: const Icon(Icons.restart_alt_rounded, size: 18),
+                      label: const Text('Pulihkan 7 Banjar Desa Baha'),
+                    ),
+                ],
+              ),
               const SizedBox(height: 8),
-              _chipList(_banjars, () => _addItem(title: 'Tambah banjar', hint: 'Contoh: Baha Kauh', target: _banjars), 'Tambah banjar'),
+              _chipList(_banjars, () => _addItem(title: 'Tambah banjar', hint: 'Contoh: Pengabetan', target: _banjars), 'Tambah banjar'),
               const SizedBox(height: 20),
               KbTextField(
                 label: 'Nomor WhatsApp Admin Desa',

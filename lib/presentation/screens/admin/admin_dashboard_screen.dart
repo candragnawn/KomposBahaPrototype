@@ -59,101 +59,92 @@ class AdminDashboardScreen extends StatelessWidget {
         SliverToBoxAdapter(
           child: KbResponsive(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  // ── Hero ──
+                  // ── Ringkasan utama bulan ini (bersih ala blu) ──
                   Container(
-                    padding: const EdgeInsets.all(20),
-                    decoration: AppCardTheme.heroCard(),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text('Kompos terserap bulan ini', style: AppTypography.bodyMedium.copyWith(color: Colors.white70)),
-                              const SizedBox(height: 4),
-                              Text(
-                                '${Fmt.kg(m.verifiedKg)} kg',
-                                style: AppTypography.displayLarge.copyWith(color: Colors.white, fontWeight: FontWeight.w900),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                '${m.verifiedCount} setoran · ${m.activeWarga} warga aktif',
-                                style: AppTypography.bodyMedium.copyWith(color: AppColors.goldLight),
-                              ),
-                            ],
+                    padding: const EdgeInsets.all(14),
+                    decoration: AppCardTheme.card(),
+                    child: Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: AppColors.primarySurface,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Kompos terserap bulan ini',
+                                  style: AppTypography.bodySmall.copyWith(color: AppColors.primaryDark),
+                                ),
+                                const SizedBox(height: 6),
+                                Text(
+                                  '${Fmt.kg(m.verifiedKg)} kg',
+                                  style: AppTypography.displayLarge.copyWith(
+                                    color: AppColors.dark,
+                                    fontFeatures: const [FontFeature.tabularFigures()],
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  '${m.verifiedCount} setoran · ${m.activeWarga} warga aktif',
+                                  style: AppTypography.bodySmall.copyWith(color: AppColors.primary),
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                        const SizedBox(
-                          width: 90,
-                          height: 90,
-                          child: KbImage(AppAssets.report, fit: BoxFit.contain, fallback: KbSvg(AppAssets.compostBin)),
-                        ),
-                      ],
+                          Container(
+                            width: 56,
+                            height: 56,
+                            padding: const EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              color: AppColors.white,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: AppColors.primaryBorder),
+                            ),
+                            child: const KbImage(
+                              AppAssets.report,
+                              fit: BoxFit.contain,
+                              fallback: KbSvg(AppAssets.compostBin),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 14),
 
-                  // ── Statistik ──
-                  IntrinsicHeight(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Expanded(
-                          child: StatCard(
-                            icon: Icons.local_shipping_rounded,
-                            iconColor: AppColors.primary,
-                            iconBg: AppColors.primarySurface,
-                            value: '$active',
-                            label: 'Setoran berjalan',
-                            onTap: () => shell?.goTo(1),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: StatCard(
-                            icon: Icons.groups_rounded,
-                            iconColor: AppColors.soil,
-                            iconBg: AppColors.soilLight,
-                            value: '$wargaCount',
-                            label: 'Warga (+${m.newWarga} bulan ini)',
-                            onTap: () => shell?.goTo(2),
-                          ),
-                        ),
-                      ],
-                    ),
+                  // ── Statistik menyatu ala blu ──
+                  KbMetricStrip(
+                    items: [
+                      KbMetricItem(
+                        value: '$active',
+                        label: 'Setoran berjalan',
+                        valueColor: active > 0 ? AppColors.primary : null,
+                        onTap: () => shell?.goTo(1),
+                      ),
+                      KbMetricItem(
+                        value: '$wargaCount',
+                        label: 'Warga (+${m.newWarga})',
+                        onTap: () => shell?.goTo(2),
+                      ),
+                      KbMetricItem(
+                        value: Fmt.number(m.pointsIssued),
+                        label: 'Poin terbit',
+                      ),
+                      KbMetricItem(
+                        value: Fmt.number(m.pointsRedeemed),
+                        label: 'Poin ditukar',
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 12),
-                  IntrinsicHeight(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Expanded(
-                          child: StatCard(
-                            icon: Icons.stars_rounded,
-                            iconColor: AppColors.goldDark,
-                            iconBg: AppColors.goldLight,
-                            value: Fmt.number(m.pointsIssued),
-                            label: 'Poin terbit bulan ini',
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: StatCard(
-                            icon: Icons.redeem_rounded,
-                            iconColor: AppColors.info,
-                            iconBg: AppColors.infoLight,
-                            value: Fmt.number(m.pointsRedeemed),
-                            label: 'Poin ditukar bulan ini',
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 20),
 
                   // ── Perlu tindakan ──
                   const SectionHeader(title: 'Perlu tindakan'),

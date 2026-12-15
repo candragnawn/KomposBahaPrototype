@@ -10,9 +10,9 @@ abstract class AppSpacing {
   static const double xxl = 24;
   static const double xxxl = 32;
 
-  /// Tinggi minimum tombol & area sentuh (ramah lansia).
-  static const double buttonHeight = 58;
-  static const double touchTarget = 52;
+  /// Tinggi minimum tombol & area sentuh (compact ala Shopee UI).
+  static const double buttonHeight = 44;
+  static const double touchTarget = 44;
 
   /// Lebar konten maksimum di tablet.
   static const double maxContentWidth = 720;
@@ -33,14 +33,14 @@ abstract class AppSpacing {
   static const Widget vXxxl = SizedBox(height: xxxl);
 
   // ─── Padding Helpers ───────────────────────────────────────────────────
-  static const EdgeInsets screenPadding = EdgeInsets.fromLTRB(xl, xl, xl, xxxl);
-  static const EdgeInsets cardPadding = EdgeInsets.all(lg);
-  static const EdgeInsets listItemPadding = EdgeInsets.symmetric(horizontal: xl, vertical: md);
+  static const EdgeInsets screenPadding = EdgeInsets.fromLTRB(md, md, md, xxl);
+  static const EdgeInsets cardPadding = EdgeInsets.all(md);
+  static const EdgeInsets listItemPadding = EdgeInsets.symmetric(horizontal: md, vertical: 10);
 
   // ─── Border Radius ─────────────────────────────────────────────────────
-  static const BorderRadius radiusSm = BorderRadius.all(Radius.circular(10));
-  static const BorderRadius radiusMd = BorderRadius.all(Radius.circular(14));
-  static const BorderRadius radiusLg = BorderRadius.all(Radius.circular(18));
-  static const BorderRadius radiusXl = BorderRadius.all(Radius.circular(24));
+  static const BorderRadius radiusSm = BorderRadius.all(Radius.circular(6));
+  static const BorderRadius radiusMd = BorderRadius.all(Radius.circular(8));
+  static const BorderRadius radiusLg = BorderRadius.all(Radius.circular(10));
+  static const BorderRadius radiusXl = BorderRadius.all(Radius.circular(14));
   static const BorderRadius radiusFull = BorderRadius.all(Radius.circular(99));
 }

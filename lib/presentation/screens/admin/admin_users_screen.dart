@@ -28,6 +28,7 @@ class AdminUsersScreen extends StatefulWidget {
 class _AdminUsersScreenState extends State<AdminUsersScreen> {
   final _search = TextEditingController();
   int _role = 0;
+  String _banjar = 'Semua banjar';
 
   static const _roles = <(String, UserRole?)>[
     ('Semua', null),
@@ -50,8 +51,11 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
     if (me == null) return const SizedBox.shrink();
     final q = _search.text.trim().toLowerCase();
     final role = _roles[_role].$2;
+    final activeBanjar =
+        (_banjar == 'Semua banjar' || app.settings.banjarList.contains(_banjar)) ? _banjar : 'Semua banjar';
     final list = app.users.where((u) {
       if (role != null && u.role != role) return false;
+      if (activeBanjar != 'Semua banjar' && u.banjar != activeBanjar) return false;
       if (q.isNotEmpty && !u.name.toLowerCase().contains(q) && !u.phone.contains(q) && !u.banjar.toLowerCase().contains(q)) {
         return false;
       }
@@ -101,7 +105,16 @@ class _AdminUsersScreenState extends State<AdminUsersScreen> {
                     index: _role,
                     onChanged: (i) => setState(() => _role = i),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 12),
+                  KbSelectField<String>(
+                    label: 'Banjar',
+                    value: activeBanjar,
+                    options: ['Semua banjar', ...app.settings.banjarList],
+                    labelOf: (b) => b == 'Semua banjar' ? b : Fmt.banjarLabel(b),
+                    icon: Icons.location_city_rounded,
+                    onChanged: (v) => setState(() => _banjar = v),
+                  ),
+                  const SizedBox(height: 8),
                   if (list.isEmpty)
                     const EmptyState(icon: Icons.person_search_rounded, title: 'Tidak ditemukan', message: 'Coba kata kunci lain.')
                   else
@@ -504,7 +517,7 @@ class _UserFormScreenState extends State<UserFormScreen> {
               label: _role == UserRole.warga ? 'Banjar' : 'Banjar / wilayah (opsional)',
               value: _banjar,
               options: banjars,
-              labelOf: (x) => x,
+              labelOf: Fmt.banjarLabel,
               icon: Icons.location_city_rounded,
               onChanged: (v) => setState(() => _banjar = v),
             ),
