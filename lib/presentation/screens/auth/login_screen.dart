@@ -70,7 +70,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 icon: Icons.chat_rounded,
                 onPressed: () {
                   Navigator.of(ctx).pop();
-                  ContactService.whatsapp(admin, message: 'Halo Admin Desa, saya lupa PIN aplikasi Kompos Baha. Nomor HP saya: ${_phone.text}');
+                  ContactService.whatsapp(admin, message: 'Halo Admin Desa, saya lupa PIN aplikasi GoBaha. Nomor HP saya: ${_phone.text}');
                 },
               ),
               const SizedBox(height: 8),

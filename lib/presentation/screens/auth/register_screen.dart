@@ -1,10 +1,13 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import '../../../core/config/app_config.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/utils/validators.dart';
+import '../../../data/services/contact_service.dart';
 import '../../providers/app_provider.dart';
 import '../../widgets/common/custom_button.dart';
 import '../../widgets/common/kb_widgets.dart';
@@ -177,9 +180,38 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               ),
                               const SizedBox(width: 10),
                               Expanded(
-                                child: Text(
-                                  'Saya setuju data saya dipakai untuk layanan penjemputan kompos Desa Baha.',
-                                  style: AppTypography.bodyMedium,
+                                child: Text.rich(
+                                  TextSpan(
+                                    style: AppTypography.bodyMedium,
+                                    children: [
+                                      const TextSpan(
+                                        text:
+                                            'Saya setuju data saya dipakai untuk layanan penjemputan kompos Desa Baha sesuai ',
+                                      ),
+                                      TextSpan(
+                                        text: 'Kebijakan Privasi',
+                                        style: AppTypography.bodyMedium.copyWith(
+                                          color: AppColors.primary,
+                                          fontWeight: FontWeight.w700,
+                                          decoration: TextDecoration.underline,
+                                        ),
+                                        recognizer: TapGestureRecognizer()
+                                          ..onTap = () async {
+                                            final ok = await ContactService.openUrl(
+                                              AppConfig.privacyPolicyUrl,
+                                            );
+                                            if (!ok && context.mounted) {
+                                              showKbSnack(
+                                                context,
+                                                'Tautan Kebijakan Privasi tidak dapat dibuka.',
+                                                error: true,
+                                              );
+                                            }
+                                          },
+                                      ),
+                                      const TextSpan(text: '.'),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ],

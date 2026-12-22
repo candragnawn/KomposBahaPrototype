@@ -163,12 +163,15 @@ Future<void> showRedemptionTicket(BuildContext context, Redemption r) {
                       danger: true,
                     );
                     if (!ok || !ctx.mounted) return;
-                    final err = ctx.read<AppProvider>().cancelRedemption(current.id);
+                    final err = await ctx.read<AppProvider>().cancelRedemption(current.id);
+                    if (!ctx.mounted) return;
                     if (err != null) {
                       showKbSnack(ctx, err, error: true);
                     } else {
                       Navigator.of(ctx).pop();
-                      showKbSnack(context, 'Penukaran dibatalkan, poin dikembalikan');
+                      if (context.mounted) {
+                        showKbSnack(context, 'Penukaran dibatalkan, poin dikembalikan');
+                      }
                     }
                   },
                 ),

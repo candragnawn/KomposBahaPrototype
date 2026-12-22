@@ -1,8 +1,10 @@
 import 'dart:io';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/utils/formatters.dart';
+import '../../../data/services/photo_service.dart';
 
 /// Gambar aset yang aman: jika file belum dimasukkan ke folder assets,
 /// otomatis menampilkan [fallback] (tidak error/crash).
@@ -35,7 +37,7 @@ class KbImage extends StatelessWidget {
   }
 }
 
-/// Ilustrasi SVG bawaan Kompos Baha.
+/// Ilustrasi SVG bawaan GoBaha.
 class KbSvg extends StatelessWidget {
   final String path;
   final double? width;
@@ -49,8 +51,9 @@ class KbSvg extends StatelessWidget {
   }
 }
 
-/// Foto dari penyimpanan HP (hasil kamera).
-class KbFileImage extends StatelessWidget {
+/// Foto dari penyimpanan HP (hasil kamera), URL jaringan (`https://`),
+/// atau objek privat Supabase Storage (`warga/...`, `pickup/...`, `tps/...`).
+class KbFileImage extends StatefulWidget {
   final String? path;
   final double height;
   final BorderRadius borderRadius;
@@ -63,24 +66,113 @@ class KbFileImage extends StatelessWidget {
   });
 
   @override
+  State<KbFileImage> createState() => _KbFileImageState();
+}
+
+class _KbFileImageState extends State<KbFileImage> {
+  Future<String?>? _signedFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _prepare();
+  }
+
+  @override
+  void didUpdateWidget(covariant KbFileImage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.path != widget.path) {
+      _prepare();
+    }
+  }
+
+  void _prepare() {
+    final p = widget.path;
+    if (PhotoService.isStoragePath(p)) {
+      _signedFuture = PhotoService.resolveSignedUrl(p!);
+    } else {
+      _signedFuture = null;
+    }
+  }
+
+  void _retry() {
+    final p = widget.path;
+    if (PhotoService.isStoragePath(p)) {
+      PhotoService.clearSignedUrlCache();
+      setState(() => _signedFuture = PhotoService.resolveSignedUrl(p!));
+    } else {
+      setState(() {});
+    }
+  }
+
+  Widget _placeholder({bool retryable = false}) => Container(
+        height: widget.height,
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: AppColors.sageLight,
+          borderRadius: widget.borderRadius,
+        ),
+        child: Center(
+          child: retryable
+              ? TextButton.icon(
+                  onPressed: _retry,
+                  icon: const Icon(Icons.refresh_rounded, color: AppColors.primaryDark),
+                  label: const Text('Muat ulang foto'),
+                )
+              : const Icon(
+                  Icons.image_not_supported_rounded,
+                  color: AppColors.mutedLight,
+                  size: 40,
+                ),
+        ),
+      );
+
+  Widget _loading() => Container(
+        height: widget.height,
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: AppColors.sageLight,
+          borderRadius: widget.borderRadius,
+        ),
+        child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+      );
+
+  Widget _network(String url) => ClipRRect(
+        borderRadius: widget.borderRadius,
+        child: CachedNetworkImage(
+          imageUrl: url,
+          height: widget.height,
+          width: double.infinity,
+          fit: BoxFit.cover,
+          placeholder: (_, _) => _loading(),
+          errorWidget: (_, _, _) => _placeholder(retryable: true),
+        ),
+      );
+
+  @override
   Widget build(BuildContext context) {
-    final p = path;
-    Widget placeholder() => Container(
-          height: height,
-          decoration: BoxDecoration(color: AppColors.sageLight, borderRadius: borderRadius),
-          child: const Center(
-            child: Icon(Icons.image_not_supported_rounded, color: AppColors.mutedLight, size: 40),
-          ),
-        );
-    if (p == null || p.isEmpty) return placeholder();
+    final p = widget.path;
+    if (p == null || p.isEmpty) return _placeholder();
+    if (PhotoService.isRemoteUrl(p)) return _network(p);
+    if (PhotoService.isStoragePath(p)) {
+      return FutureBuilder<String?>(
+        future: _signedFuture,
+        builder: (context, snap) {
+          if (snap.connectionState == ConnectionState.waiting) return _loading();
+          final url = snap.data;
+          if (url == null || url.isEmpty) return _placeholder(retryable: true);
+          return _network(url);
+        },
+      );
+    }
     return ClipRRect(
-      borderRadius: borderRadius,
+      borderRadius: widget.borderRadius,
       child: Image.file(
         File(p),
-        height: height,
+        height: widget.height,
         width: double.infinity,
         fit: BoxFit.cover,
-        errorBuilder: (_, _, _) => placeholder(),
+        errorBuilder: (_, _, _) => _placeholder(),
       ),
     );
   }

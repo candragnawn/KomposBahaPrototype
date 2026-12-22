@@ -199,7 +199,8 @@ class UserDetailScreen extends StatelessWidget {
       showKbSnack(context, v, error: true);
       return;
     }
-    final err = context.read<AppProvider>().resetPin(u.id, pin);
+    final err = await context.read<AppProvider>().resetPin(u.id, pin);
+    if (!context.mounted) return;
     showKbSnack(context, err ?? 'PIN diatur ulang. Beri tahu pengguna PIN barunya.', error: err != null);
   }
 
@@ -227,7 +228,8 @@ class UserDetailScreen extends StatelessWidget {
       quickOptions: const ['Salah input timbangan', 'Bonus kegiatan desa', 'Penyesuaian data lama'],
     );
     if (reason == null || !context.mounted) return;
-    final err = context.read<AppProvider>().adjustPoints(u.id, delta, reason);
+    final err = await context.read<AppProvider>().adjustPoints(u.id, delta, reason);
+    if (!context.mounted) return;
     showKbSnack(context, err ?? 'Poin dikoreksi ${Fmt.signedPoints(delta)}', error: err != null);
   }
 
@@ -349,7 +351,8 @@ class UserDetailScreen extends StatelessWidget {
                     confirmLabel: u.isActive ? 'Ya, nonaktifkan' : 'Ya, aktifkan',
                   );
                   if (!ok || !context.mounted) return;
-                  final err = context.read<AppProvider>().setUserActive(u.id, !u.isActive);
+                  final err = await context.read<AppProvider>().setUserActive(u.id, !u.isActive);
+                  if (!context.mounted) return;
                   showKbSnack(context, err ?? 'Status akun diperbarui', error: err != null);
                 },
               ),
@@ -432,7 +435,7 @@ class _UserFormScreenState extends State<UserFormScreen> {
     super.dispose();
   }
 
-  void _save() {
+  Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
     if (_role == UserRole.warga && _banjar == null) {
       showKbSnack(context, 'Pilih banjar untuk warga.', error: true);
@@ -441,7 +444,7 @@ class _UserFormScreenState extends State<UserFormScreen> {
     final app = context.read<AppProvider>();
     final String? err;
     if (_isEdit) {
-      err = app.updateUser(
+      err = await app.updateUser(
         widget.user!.id,
         name: _name.text,
         phone: _phone.text,
@@ -451,7 +454,7 @@ class _UserFormScreenState extends State<UserFormScreen> {
         vehicle: _vehicle.text,
       );
     } else {
-      err = app.addUser(
+      err = await app.addUser(
         name: _name.text,
         phone: _phone.text,
         role: _role,
@@ -461,6 +464,7 @@ class _UserFormScreenState extends State<UserFormScreen> {
         vehicle: _vehicle.text,
       );
     }
+    if (!mounted) return;
     if (err != null) {
       showKbSnack(context, err, error: true);
       return;

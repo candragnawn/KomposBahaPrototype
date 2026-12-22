@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import '../../../core/config/app_config.dart';
 import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
@@ -97,6 +98,15 @@ class ProfileScreen extends StatelessWidget {
                       badge: app.unreadCount(u.id),
                       onTap: () => NotificationsScreen.open(context),
                     ),
+                    KbMenuTile(
+                      icon: Icons.delete_forever_rounded,
+                      title: 'Hapus akun saya',
+                      subtitle: 'Hapus data pribadi secara permanen',
+                      color: AppColors.error,
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const DeleteAccountScreen()),
+                      ),
+                    ),
                   ]),
                   const SizedBox(height: 24),
                   Text('Bantuan', style: AppTypography.titleMedium),
@@ -109,7 +119,7 @@ class ProfileScreen extends StatelessWidget {
                       color: AppColors.success,
                       onTap: () async {
                         final ok = await ContactService.whatsapp(app.settings.adminPhone,
-                            message: 'Halo Admin Desa, saya ${u.name} (${u.role.label}) pengguna Kompos Baha.');
+                            message: 'Halo Admin Desa, saya ${u.name} (${u.role.label}) pengguna GoBaha.');
                         if (!ok && context.mounted) showKbSnack(context, 'WhatsApp tidak dapat dibuka.', error: true);
                       },
                     ),
@@ -128,13 +138,26 @@ class ProfileScreen extends StatelessWidget {
                       onTap: () => ContactService.openMap(app.settings.officeAddress),
                     ),
                     KbMenuTile(
+                      icon: Icons.privacy_tip_rounded,
+                      title: 'Kebijakan Privasi',
+                      subtitle: 'Perlindungan & penggunaan data Anda',
+                      color: AppColors.primary,
+                      trailing: const Icon(Icons.open_in_new_rounded, color: AppColors.muted, size: 18),
+                      onTap: () async {
+                        final ok = await ContactService.openUrl(AppConfig.privacyPolicyUrl);
+                        if (!ok && context.mounted) {
+                          showKbSnack(context, 'Tautan Kebijakan Privasi tidak dapat dibuka.', error: true);
+                        }
+                      },
+                    ),
+                    KbMenuTile(
                       icon: Icons.info_outline_rounded,
                       title: 'Tentang aplikasi',
-                      subtitle: 'GOBAHA versi 1.0.0',
+                      subtitle: 'GoBaha versi 1.0.0',
                       color: AppColors.primaryDark,
                       onTap: () => showAboutDialog(
                         context: context,
-                        applicationName: 'GOBAHA',
+                        applicationName: 'GoBaha',
                         applicationVersion: '1.0.0',
                         applicationIcon: const KbImage(AppAssets.logo, width: 56, height: 56, fit: BoxFit.contain),
                         children: const [
@@ -199,7 +222,7 @@ Future<void> showTextSizeSheet(BuildContext context) {
               for (final opt in const [(1.0, 'Normal'), (1.15, 'Besar'), (1.3, 'Sangat besar')]) ...[
                 ChoiceTile(
                   label: opt.$2,
-                  description: 'Contoh tulisan Kompos Baha',
+                  description: 'Contoh tulisan GoBaha',
                   icon: Icons.text_fields_rounded,
                   selected: (current - opt.$1).abs() < 0.01,
                   onTap: () => app.setTextScale(opt.$1),
@@ -348,15 +371,20 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     super.dispose();
   }
 
-  void _save() {
-    if (!_formKey.currentState!.validate()) return;
+  bool _saving = false;
+
+  Future<void> _save() async {
+    if (_saving || !_formKey.currentState!.validate()) return;
+    setState(() => _saving = true);
     final app = context.read<AppProvider>();
-    final err = app.updateProfile(
+    final err = await app.updateProfile(
       name: _name.text,
       address: _address.text,
       banjar: _banjar,
       vehicle: _vehicle.text,
     );
+    if (!mounted) return;
+    setState(() => _saving = false);
     if (err != null) {
       showKbSnack(context, err, error: true);
       return;
@@ -452,9 +480,14 @@ class _ChangePinScreenState extends State<ChangePinScreen> {
     super.dispose();
   }
 
-  void _save() {
-    if (!_formKey.currentState!.validate()) return;
-    final err = context.read<AppProvider>().changePin(_old.text, _new.text);
+  bool _saving = false;
+
+  Future<void> _save() async {
+    if (_saving || !_formKey.currentState!.validate()) return;
+    setState(() => _saving = true);
+    final err = await context.read<AppProvider>().changePin(_old.text, _new.text);
+    if (!mounted) return;
+    setState(() => _saving = false);
     if (err != null) {
       setState(() => _error = err);
       return;
@@ -505,9 +538,147 @@ class _ChangePinScreenState extends State<ChangePinScreen> {
               validator: (v) => v != _new.text ? 'PIN tidak sama' : null,
             ),
             if (_error != null) ...[InfoBanner.error(message: _error!), const SizedBox(height: 16)],
-            KbButton(label: 'Simpan PIN baru', icon: Icons.check_rounded, onPressed: _save),
+            KbButton(label: 'Simpan PIN baru', icon: Icons.check_rounded, loading: _saving, onPressed: _save),
           ],
         ),
+      ),
+    );
+  }
+}
+
+// ─── Hapus akun mandiri (Wajib Google Play) ─────────────────────────────────
+
+class DeleteAccountScreen extends StatefulWidget {
+  const DeleteAccountScreen({super.key});
+
+  @override
+  State<DeleteAccountScreen> createState() => _DeleteAccountScreenState();
+}
+
+class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
+  final _pin = TextEditingController();
+  int _step = 0; // 0 = ringkasan dampak, 1 = verifikasi PIN
+  bool _deleting = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _pin.dispose();
+    super.dispose();
+  }
+
+  Future<void> _confirmDelete() async {
+    final pinErr = Validators.pin(_pin.text);
+    if (pinErr != null) {
+      setState(() => _error = pinErr);
+      return;
+    }
+    setState(() {
+      _deleting = true;
+      _error = null;
+    });
+    final err = await context.read<AppProvider>().deleteOwnAccount(_pin.text);
+    if (!mounted) return;
+    if (err != null) {
+      setState(() {
+        _deleting = false;
+        _error = err;
+      });
+      return;
+    }
+    final messenger = ScaffoldMessenger.of(context);
+    popToRoot(context);
+    messenger.showSnackBar(
+      const SnackBar(
+        content: Text('Akun dan data pribadi Anda telah dihapus.'),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: const KbAppBar(title: 'Hapus akun saya'),
+      body: KbScrollPage(
+        children: [
+          if (_step == 0) ...[
+            const InfoBanner.error(
+              title: 'Tindakan ini tidak dapat dibatalkan',
+              message:
+                  'Setelah akun dihapus, Anda tidak dapat masuk kembali dengan nomor HP ini. '
+                  'Setoran yang belum dijemput dan kode penukaran hadiah yang belum diambil akan dibatalkan otomatis.',
+            ),
+            const SizedBox(height: 20),
+            const SectionHeader(title: 'Data yang dihapus permanen'),
+            const KbCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  InfoRow(icon: Icons.person_off_rounded, label: 'Nama lengkap & nomor HP', value: 'Dihapus'),
+                  InfoRow(icon: Icons.home_outlined, label: 'Alamat rumah & banjar profil', value: 'Dihapus'),
+                  InfoRow(icon: Icons.photo_outlined, label: 'Foto kompos milik Anda', value: 'Dihapus'),
+                  InfoRow(icon: Icons.notifications_off_outlined, label: 'Notifikasi & sesi login', value: 'Dihapus'),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+            const SectionHeader(title: 'Data yang dianonimkan'),
+            const KbCard(
+              child: InfoBanner(
+                message:
+                    'Catatan berat timbangan dan poin di TPS 3R disimpan tanpa identitas pribadi '
+                    '(label "Warga Dihapus") khusus untuk laporan audit lingkungan Desa Baha.',
+              ),
+            ),
+            const SizedBox(height: 24),
+            KbButton(
+              label: 'Saya mengerti, lanjutkan',
+              icon: Icons.arrow_forward_rounded,
+              variant: KbButtonVariant.danger,
+              onPressed: () => setState(() => _step = 1),
+            ),
+            const SizedBox(height: 10),
+            KbButton(
+              label: 'Batal',
+              variant: KbButtonVariant.ghost,
+              onPressed: () => Navigator.of(context).pop(),
+            ),
+          ] else ...[
+            const InfoBanner(
+              title: 'Verifikasi kepemilikan akun',
+              message:
+                  'Masukkan PIN 6 angka akun Anda untuk memastikan permintaan penghapusan ini berasal dari Anda sendiri.',
+            ),
+            const SizedBox(height: 20),
+            KbTextField(
+              label: 'PIN akun (6 angka)',
+              hint: '••••••',
+              controller: _pin,
+              obscure: true,
+              maxLength: 6,
+              keyboardType: TextInputType.number,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              prefixIcon: Icons.lock_rounded,
+            ),
+            if (_error != null) ...[
+              InfoBanner.error(message: _error!),
+              const SizedBox(height: 16),
+            ],
+            KbButton(
+              label: 'Hapus akun permanen',
+              icon: Icons.delete_forever_rounded,
+              variant: KbButtonVariant.danger,
+              loading: _deleting,
+              onPressed: _confirmDelete,
+            ),
+            const SizedBox(height: 10),
+            KbButton(
+              label: 'Kembali',
+              variant: KbButtonVariant.ghost,
+              onPressed: _deleting ? null : () => setState(() => _step = 0),
+            ),
+          ],
+        ],
       ),
     );
   }

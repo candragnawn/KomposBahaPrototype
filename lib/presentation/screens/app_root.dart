@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../data/models/user_model.dart';
 import '../providers/app_provider.dart';
+import '../widgets/common/kb_widgets.dart';
 import 'admin/admin_shell.dart';
 import 'auth/login_screen.dart';
 import 'driver/driver_shell.dart';
@@ -17,6 +18,18 @@ class AppRoot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final app = context.watch<AppProvider>();
+
+    if (app.sessionExpired) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!context.mounted) return;
+        showKbSnack(
+          context,
+          'Sesi Anda telah berakhir. Silakan masuk kembali.',
+          error: true,
+        );
+        app.clearSessionExpired();
+      });
+    }
 
     final Widget page;
     final String key;

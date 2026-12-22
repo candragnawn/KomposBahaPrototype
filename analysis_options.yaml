@@ -18,6 +18,9 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+    - node_modules/**
+    - kompos_baha/**
+    - graphify-out/**
 
 linter:
   # The lint rules applied to this project can be customized in the

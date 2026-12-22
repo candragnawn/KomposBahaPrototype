@@ -1,3 +1,4 @@
+import '../../core/config/app_config.dart';
 import '../../core/utils/formatters.dart';
 import '../../core/utils/id_generator.dart';
 import '../../core/utils/security.dart';
@@ -46,7 +47,9 @@ class SeedData {
     );
   }
 
-  static List<AppUser> baseUsers(DateTime now) => [
+  static List<AppUser> baseUsers(DateTime now) => AppConfig.isProd
+      ? const []
+      : [
         _user(
           name: 'Admin Desa Baha',
           phone: DefaultAccounts.adminPhone,
@@ -96,7 +99,7 @@ class SeedData {
   static List<Announcement> baseAnnouncements(DateTime now) => [
         Announcement(
           id: IdGen.id(),
-          title: 'Selamat datang di Kompos Baha',
+          title: 'Selamat datang di GoBaha',
           body: 'Ubah sampah dapur menjadi kompos, setor lewat aplikasi, dan kumpulkan poin '
               'untuk ditukar hadiah di Kantor Desa Baha. Terima kasih sudah menjaga desa tetap bersih!',
           isPinned: true,

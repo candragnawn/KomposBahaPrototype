@@ -1,0 +1,10 @@
+# Salin file ini menjadi `android/key.properties` dan isi dengan nilai keystore Anda.
+# JANGAN PERNAH meng-commit `android/key.properties` atau file `.jks` / `.keystore` ke Git!
+#
+# Contoh membuat keystore (simpan di luar folder repo):
+#   keytool -genkey -v -keystore C:\Users\<USER>\keys\gobaha-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+
+storePassword=GANTI_DENGAN_PASSWORD_KEYSTORE
+keyPassword=GANTI_DENGAN_PASSWORD_KEY
+keyAlias=upload
+storeFile=C:/Users/<USER>/keys/gobaha-upload.jks

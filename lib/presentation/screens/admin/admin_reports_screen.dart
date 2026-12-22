@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
+import 'package:share_plus/share_plus.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/utils/formatters.dart';
@@ -29,6 +30,28 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
     showKbSnack(context, 'Laporan disalin. Tempel di Excel / Google Sheets.');
   }
 
+  String get _csvFileName =>
+      'laporan_gobaha_${_month.year}_${_month.month.toString().padLeft(2, '0')}.csv';
+
+  Future<void> _shareFile(AppProvider app) async {
+    try {
+      final dir = await getTemporaryDirectory();
+      final file = File('${dir.path}/$_csvFileName');
+      await file.writeAsString(app.monthlyCsv(_month));
+      if (!mounted) return;
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(file.path, mimeType: 'text/csv', name: _csvFileName)],
+          subject: 'Laporan GoBaha ${Fmt.monthYear(_month)}',
+          text: 'Laporan bulanan GoBaha periode ${Fmt.monthYear(_month)}.',
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      showKbSnack(context, 'Gagal membagikan file: $e', error: true);
+    }
+  }
+
   Future<void> _saveFile(AppProvider app) async {
     try {
       // Android: folder Android/data/id.desabaha.kompos_baha/files (bisa dibuka
@@ -39,8 +62,7 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
       } catch (_) {
         dir = await getApplicationDocumentsDirectory();
       }
-      final name = 'laporan_kompos_baha_${_month.year}_${_month.month.toString().padLeft(2, '0')}.csv';
-      final file = File('${dir.path}/$name');
+      final file = File('${dir.path}/$_csvFileName');
       await file.writeAsString(app.monthlyCsv(_month));
       if (!mounted) return;
       setState(() => _savedPath = file.path);
@@ -62,6 +84,12 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
     return Scaffold(
       appBar: const KbAppBar(title: 'Laporan bulanan'),
       bottomNavigationBar: KbBottomActionBar(children: [
+        KbButton(
+          label: 'Bagikan CSV',
+          icon: Icons.share_rounded,
+          onPressed: () => _shareFile(app),
+        ),
+        const SizedBox(height: 8),
         Row(
           children: [
             Expanded(
@@ -73,7 +101,14 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
               ),
             ),
             const SizedBox(width: 10),
-            Expanded(child: KbButton(label: 'Simpan file', icon: Icons.download_rounded, onPressed: () => _saveFile(app))),
+            Expanded(
+              child: KbButton(
+                label: 'Simpan file',
+                icon: Icons.download_rounded,
+                variant: KbButtonVariant.secondary,
+                onPressed: () => _saveFile(app),
+              ),
+            ),
           ],
         ),
       ]),

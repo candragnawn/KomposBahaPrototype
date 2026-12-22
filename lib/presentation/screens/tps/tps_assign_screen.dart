@@ -31,7 +31,8 @@ class _TpsAssignScreenState extends State<TpsAssignScreen> {
   Future<void> _assign(PickupOrder o) async {
     final id = await pickDriver(context, o);
     if (id == null || !mounted) return;
-    final err = context.read<AppProvider>().assignDriver(o.id, id);
+    final err = await context.read<AppProvider>().assignDriver(o.id, id);
+    if (!mounted) return;
     showKbSnack(context, err ?? 'Driver ditugaskan untuk ${o.code}', error: err != null);
   }
 

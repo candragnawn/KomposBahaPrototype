@@ -36,7 +36,8 @@ class _RewardsScreenState extends State<RewardsScreen> {
       icon: Icons.card_giftcard_rounded,
     );
     if (!ok || !mounted) return;
-    final res = app.redeem(r.id);
+    final res = await app.redeem(r.id);
+    if (!mounted) return;
     if (!res.isOk) {
       showKbSnack(context, res.error!, error: true);
       return;

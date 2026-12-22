@@ -14,7 +14,7 @@ extension UserRoleX on UserRole {
         UserRole.warga => 'Setor kompos & tukar poin',
         UserRole.driver => 'Jemput kompos dari rumah warga',
         UserRole.tps => 'Timbang & periksa kompos',
-        UserRole.admin => 'Kelola layanan Kompos Baha',
+        UserRole.admin => 'Kelola layanan GoBaha',
       };
 
   IconData get icon => switch (this) {

@@ -77,7 +77,7 @@ class _SetorScreenState extends State<SetorScreen> {
     );
     if (!ok || !mounted) return;
     setState(() => _loading = true);
-    final res = app.createOrder(
+    final res = await app.createOrder(
       estimatedKg: _kg,
       pickupDate: _date!,
       timeSlot: _slot!,
@@ -85,6 +85,7 @@ class _SetorScreenState extends State<SetorScreen> {
       notes: _notes.text,
       photoPath: _photo,
     );
+    if (!mounted) return;
     setState(() => _loading = false);
     if (!res.isOk) {
       showKbSnack(context, res.error!, error: true);

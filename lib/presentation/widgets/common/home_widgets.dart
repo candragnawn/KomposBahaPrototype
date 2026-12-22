@@ -77,7 +77,7 @@ class HeroBanner extends StatelessWidget {
                 const SizedBox(height: 12),
                 Text(
                   title,
-                  style: AppTypography.displayMedium.copyWith(color: Colors.white, fontWeight: FontWeight.w900),
+                  style: AppTypography.displayMedium.copyWith(color: Colors.white, fontWeight: FontWeight.w800),
                 ),
                 const SizedBox(height: 6),
                 ConstrainedBox(

@@ -90,7 +90,7 @@ class AppSettings {
     this.timeSlots = const ['08.00 - 10.00', '10.00 - 12.00', '14.00 - 16.00'],
     this.banjarList = defaultBanjars,
     this.serviceDays = const [1, 2, 3, 4, 5, 6],
-    this.adminPhone = '081100000001',
+    this.adminPhone = '082276939986',
     this.officeAddress = 'Kantor Desa Baha, Kec. Mengwi, Kab. Badung, Bali',
     this.officeHours = 'Senin – Jumat, 08.00 – 14.00 WITA',
     this.rateHistory = const [],

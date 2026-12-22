@@ -71,7 +71,8 @@ class _PointRateScreenState extends State<PointRateScreen> {
       bonusPoints: int.tryParse(_bonus.text) ?? 0,
       cukupPercent: int.parse(_cukup.text),
     );
-    final err = app.updateSettings(next);
+    final err = await app.updateSettings(next);
+    if (!mounted) return;
     showKbSnack(context, err ?? 'Tarif poin disimpan', error: err != null);
   }
 
@@ -273,7 +274,7 @@ class _QuotaSettingsScreenState extends State<QuotaSettingsScreen> {
     setState(() => target.add(t));
   }
 
-  void _save() {
+  Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
     final app = context.read<AppProvider>();
     final isAdmin = app.currentUser?.role == UserRole.admin;
@@ -289,7 +290,8 @@ class _QuotaSettingsScreenState extends State<QuotaSettingsScreen> {
       officeAddress: isAdmin ? _office.text.trim() : null,
       officeHours: isAdmin ? _hours.text.trim() : null,
     );
-    final err = app.updateSettings(next);
+    final err = await app.updateSettings(next);
+    if (!mounted) return;
     showKbSnack(context, err ?? 'Pengaturan disimpan', error: err != null);
     if (err == null) Navigator.of(context).pop();
   }

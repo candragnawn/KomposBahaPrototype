@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kebijakan Privasi — GoBaha</title>
+  <style>
+    :root { --primary: #3E4D2F; --accent: #5C6A40; --bg: #F6F7F2; --card: #FFFFFF; --text: #1F241A; --muted: #5A6252; --border: #DFE3D5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    header { background: var(--primary); color: #fff; padding: 28px 18px; }
+    header .wrap { max-width: 820px; margin: 0 auto; }
+    header h1 { margin: 0 0 6px; font-size: 1.7rem; }
+    header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
+    main { max-width: 820px; margin: 24px auto; padding: 0 16px 48px; }
+    section { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; margin-bottom: 16px; }
+    h2 { margin: 0 0 10px; font-size: 1.15rem; color: var(--primary); }
+    ul { margin: 8px 0 0; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    a { color: var(--accent); }
+    .meta { font-size: 0.9rem; color: var(--muted); }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 0 16px 32px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Kebijakan Privasi GoBaha</h1>
+      <p>Layanan Setor Kompos, Poin, dan Hadiah — Desa Baha, Kec. Mengwi, Kab. Badung, Bali</p>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <p class="meta"><strong>Terakhir diperbarui:</strong> 22 Desember 2026 &nbsp;|&nbsp; <strong>ID Aplikasi:</strong> id.desabaha.kompos_baha</p>
+      <p>Kebijakan Privasi ini menjelaskan bagaimana aplikasi <strong>GoBaha</strong> mengumpulkan, menggunakan, menyimpan, dan melindungi data pribadi Anda saat menggunakan layanan setor kompos, penjemputan, penimbangan TPS 3R, poin, dan penukaran hadiah di Desa Baha.</p>
+    </section>
+
+    <section>
+      <h2>1. Data yang Kami Kumpulkan</h2>
+      <ul>
+        <li><strong>Identitas &amp; kontak akun:</strong> nama lengkap, nomor HP (digunakan untuk masuk, koordinasi penjemputan, dan bantuan Admin Desa).</li>
+        <li><strong>Lokasi penjemputan:</strong> banjar dinas dan alamat rumah yang Anda isi secara sukarela (kami tidak melacak GPS latar belakang).</li>
+        <li><strong>Foto bukti layanan:</strong> foto kompos yang Anda unggah saat membuat setoran, foto bukti pengambilan oleh driver, dan foto verifikasi timbangan oleh petugas TPS 3R.</li>
+        <li><strong>Data transaksi &amp; pengaduan:</strong> jadwal setoran, berat timbangan, mutu kompos, saldo/mutasi poin, penukaran hadiah, dan isi pengaduan.</li>
+        <li><strong>Data teknis &amp; perangkat:</strong> token notifikasi perangkat (FCM) untuk mengirim pembaruan status setoran, serta log crash/error aplikasi untuk perbaikan kualitas layanan.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. Tujuan Penggunaan Data</h2>
+      <ul>
+        <li>Menjalankan alur penjemputan kompos dari rumah warga ke TPS 3R Desa Baha.</li>
+        <li>Menghitung poin, mencatat buku besar mutasi poin, dan memproses penukaran hadiah di Kantor Desa Baha.</li>
+        <li>Mengirim pemberitahuan status setoran, pengumuman desa, dan tanggapan pengaduan.</li>
+        <li>Menyusun laporan pengelolaan sampah organik per banjar untuk kepentingan evaluasi Desa Baha.</li>
+        <li>Meningkatkan keamanan akun, mencegah penyalahgunaan, dan memperbaiki gangguan teknis aplikasi.</li>
+      </ul>
+      <p>Kami <strong>tidak menjual</strong> dan <strong>tidak menggunakan</strong> data pribadi Anda untuk iklan pihak ketiga.</p>
+    </section>
+
+    <section>
+      <h2>3. Penyimpanan &amp; Pemroses Pihak Ketiga</h2>
+      <p>Data diproses oleh penyedia infrastruktur terpercaya dengan perjanjian keamanan industri:</p>
+      <ul>
+        <li><strong>Supabase Inc.</strong> — basis data PostgreSQL, autentikasi, dan penyimpanan foto privat (bucket terlindungi Row-Level Security &amp; tautan bertanda tangan berbatas waktu).</li>
+        <li><strong>Google Firebase (FCM)</strong> — pengiriman notifikasi push status setoran dan pengumuman.</li>
+        <li><strong>Sentry</strong> (bila aktif pada rilis produksi) — laporan diagnostik crash tanpa kata sandi/PIN.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Keamanan Data</h2>
+      <ul>
+        <li>Seluruh komunikasi antara aplikasi dan server dienkripsi melalui <strong>HTTPS/TLS</strong>.</li>
+        <li>PIN 6 digit Anda tidak disimpan dalam bentuk teks asli; autentikasi dikelola secara aman di server dengan pembatasan percobaan gagal.</li>
+        <li>Akses data dibatasi ketat berdasarkan peran (Warga hanya melihat data sendiri; Driver hanya melihat tugas yang ditugaskan; Petugas TPS 3R dan Admin Desa mengakses sesuai kewenangan operasional).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Retensi &amp; Penghapusan Data</h2>
+      <p>Data pribadi Anda disimpan selama akun Anda aktif untuk memberikan layanan. Anda dapat menghapus akun kapan saja langsung di aplikasi melalui menu <strong>Profil → Akun → Hapus akun saya</strong> atau melalui halaman <a href="delete-account.html">Panduan Penghapusan Akun</a>.</p>
+      <p>Saat akun dihapus, nama, nomor HP, alamat, banjar, foto kompos milik Anda, notifikasi, dan token perangkat akan dihapus/di-scrub, sementara catatan berat timbangan &amp; poin TPS 3R dianonimkan (<em>"Warga Dihapus"</em>) agar laporan audit desa tetap akurat.</p>
+    </section>
+
+    <section>
+      <h2>6. Privasi Anak</h2>
+      <p>GoBaha ditujukan bagi warga dewasa/pengelola rumah tangga di Desa Baha dan tidak dirancang untuk mengumpulkan data dari anak di bawah usia 13 tahun secara sengaja.</p>
+    </section>
+
+    <section>
+      <h2>7. Kontak &amp; Perubahan Kebijakan</h2>
+      <p>Jika ada pertanyaan atau permintaan terkait data pribadi, silakan hubungi:</p>
+      <ul>
+        <li><strong>Email dukungan:</strong> <a href="mailto:kadekcandra1630@gmail.com">kadekcandra1630@gmail.com</a></li>
+        <li><strong>WhatsApp Admin Desa:</strong> 082276939986</li>
+        <li><strong>Alamat:</strong> Kantor Desa Baha, Kec. Mengwi, Kab. Badung, Bali (Senin – Jumat, 08.00 – 14.00 WITA)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>English Summary</h2>
+      <p><strong>GoBaha</strong> is a community compost pickup and reward points app for Desa Baha, Bali, Indonesia. We collect only the information needed to operate the service: full name, phone number, banjar/address for pickup, compost/pickup photos, transaction history, device push notification token (FCM), and optional crash diagnostics. Data is encrypted in transit over HTTPS, stored securely on Supabase with strict role-based access control, and never sold or used for ads. Users may delete their account directly in-app via <em>Profile → Account → Delete My Account</em> or request deletion at <a href="delete-account.html">delete-account.html</a> or via <a href="mailto:kadekcandra1630@gmail.com">kadekcandra1630@gmail.com</a>.</p>
+    </section>
+  </main>
+
+  <footer>&copy; 2026 GoBaha — Desa Baha, Mengwi, Badung, Bali</footer>
+</body>
+</html>

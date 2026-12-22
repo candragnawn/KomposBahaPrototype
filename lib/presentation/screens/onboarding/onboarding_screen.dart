@@ -76,7 +76,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   const KbImage(AppAssets.logo, width: 44, height: 44, fit: BoxFit.contain,
                       fallback: Icon(Icons.eco_rounded, color: AppColors.primary, size: 36)),
                   const SizedBox(width: 10),
-                  Text('Kompos Baha', style: AppTypography.titleLarge.copyWith(color: AppColors.primaryDark)),
+                  Text('GoBaha', style: AppTypography.titleLarge.copyWith(color: AppColors.primaryDark)),
                   const Spacer(),
                   if (!isLast)
                     TextButton(

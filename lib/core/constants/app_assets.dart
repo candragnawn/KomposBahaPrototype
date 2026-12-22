@@ -10,26 +10,26 @@ abstract class AppAssets {
   static const String logo = '$_img/gobaha.png';
   static const String logoLegacy = '$_img/logo.png';
   static const String avatar = '$_img/avatar.png';
-  static const String ai = '$_img/ai.png';
+  static const String ai = '$_img/ai.webp';
 
   // ─── Hero & menu backgrounds (sama dengan CulTask) ─────────────────────
-  static const String hero = '$_img/1.png';
-  static const String menuPanduan = '$_img/2.png';
-  static const String menuPengaduan = '$_img/3.png';
-  static const String menuPengumuman = '$_img/4.png';
-  static const String menuBantuan = '$_img/5.png';
+  static const String hero = '$_img/1.webp';
+  static const String menuPanduan = '$_img/2.webp';
+  static const String menuPengaduan = '$_img/3.webp';
+  static const String menuPengumuman = '$_img/4.webp';
+  static const String menuBantuan = bg4;
 
   // ─── Kategori layanan ──────────────────────────────────────────────────
   static const String catSetor = '$_img/cat_daily.png';
-  static const String catHadiah = '$_img/cat_culture.png';
+  static const String catHadiah = '$_img/cat_culture.webp';
   static const String catRiwayat = '$_img/cat_work.png';
 
   // ─── Background onboarding / login ─────────────────────────────────────
-  static const String bg1 = '$_img/bg1.png';
-  static const String bg2 = '$_img/bg2.png';
-  static const String bg3 = '$_img/bg3.png';
-  static const String bg4 = '$_img/bg4.png';
-  static const String bg5 = '$_img/bg5.png';
+  static const String bg1 = '$_img/bg1.webp';
+  static const String bg2 = '$_img/bg2.webp';
+  static const String bg3 = hero;
+  static const String bg4 = '$_img/bg4.webp';
+  static const String bg5 = '$_img/bg5.webp';
 
   // ─── Badge & ikon ──────────────────────────────────────────────────────
   static const String badge = '$_img/badge.png';
@@ -51,19 +51,19 @@ abstract class AppAssets {
   static const String giftBox = '$_ill/gift_box.svg';
   static const String ledgerCoin = '$_ill/ledger_coin.svg';
 
-  // ─── Aset PNG khusus Kompos Baha (Tahap A & B) ─────────────────────────
-  static const String bannerBonusPoin = '$_img/kompos/banner_bonus_poin.png';
-  static const String bannerPanduanKompos = '$_img/kompos/banner_panduan_kompos.png';
-  static const String bannerTukarHadiah = '$_img/kompos/banner_tukar_hadiah.png';
-  static const String illPickupEmpty = '$_img/kompos/ill_pickup_empty.png';
-  static const String illCoinPoints = '$_img/kompos/ill_coin_points.png';
-  static const String rewardBeras = '$_img/kompos/reward_beras.png';
-  static const String rewardKopi = '$_img/kompos/reward_kopi.png';
-  static const String rewardMinyak = '$_img/kompos/reward_minyak.png';
-  static const String rewardGula = '$_img/kompos/reward_gula.png';
-  static const String rewardTelur = '$_img/kompos/reward_telur.png';
-  static const String rewardSabunCuci = '$_img/kompos/reward_sabun_cuci.png';
-  static const String rewardSabunMandi = '$_img/kompos/reward_sabun_mandi.png';
-  static const String rewardBibit = '$_img/kompos/reward_bibit.png';
-  static const String rewardPupuk = '$_img/kompos/reward_pupuk.png';
+  // ─── Aset WebP khusus GoBaha (terkompresi) ─────────────────────────────
+  static const String bannerBonusPoin = '$_img/kompos/banner_bonus_poin.webp';
+  static const String bannerPanduanKompos = '$_img/kompos/banner_panduan_kompos.webp';
+  static const String bannerTukarHadiah = '$_img/kompos/banner_tukar_hadiah.webp';
+  static const String illPickupEmpty = '$_img/kompos/ill_pickup_empty.webp';
+  static const String illCoinPoints = '$_img/kompos/ill_coin_points.webp';
+  static const String rewardBeras = '$_img/kompos/reward_beras.webp';
+  static const String rewardKopi = '$_img/kompos/reward_kopi.webp';
+  static const String rewardMinyak = '$_img/kompos/reward_minyak.webp';
+  static const String rewardGula = '$_img/kompos/reward_gula.webp';
+  static const String rewardTelur = '$_img/kompos/reward_telur.webp';
+  static const String rewardSabunCuci = '$_img/kompos/reward_sabun_cuci.webp';
+  static const String rewardSabunMandi = '$_img/kompos/reward_sabun_mandi.webp';
+  static const String rewardBibit = '$_img/kompos/reward_bibit.webp';
+  static const String rewardPupuk = '$_img/kompos/reward_pupuk.webp';
 }

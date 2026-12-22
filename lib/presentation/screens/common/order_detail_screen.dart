@@ -57,13 +57,17 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
           : const ['Atas permintaan warga', 'Kuota TPS 3R penuh', 'Data setoran tidak valid'],
     );
     if (reason == null || !mounted) return;
-    _result(context.read<AppProvider>().cancelOrder(o.id, reason), 'Setoran dibatalkan');
+    final err = await context.read<AppProvider>().cancelOrder(o.id, reason);
+    if (!mounted) return;
+    _result(err, 'Setoran dibatalkan');
   }
 
   Future<void> _assign(PickupOrder o) async {
     final id = await pickDriver(context, o);
     if (id == null || !mounted) return;
-    _result(context.read<AppProvider>().assignDriver(o.id, id), 'Driver berhasil ditugaskan');
+    final err = await context.read<AppProvider>().assignDriver(o.id, id);
+    if (!mounted) return;
+    _result(err, 'Driver berhasil ditugaskan');
   }
 
   Future<void> _start(PickupOrder o) async {
@@ -75,11 +79,15 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
       icon: Icons.local_shipping_rounded,
     );
     if (!ok || !mounted) return;
-    _result(context.read<AppProvider>().startPickup(o.id), 'Penjemputan dimulai. Hati-hati di jalan!');
+    final err = await context.read<AppProvider>().startPickup(o.id);
+    if (!mounted) return;
+    _result(err, 'Penjemputan dimulai. Hati-hati di jalan!');
   }
 
-  void _collected(PickupOrder o) {
-    _result(context.read<AppProvider>().confirmCollected(o.id, _pickupPhoto), 'Kompos sudah diambil');
+  Future<void> _collected(PickupOrder o) async {
+    final err = await context.read<AppProvider>().confirmCollected(o.id, _pickupPhoto);
+    if (!mounted) return;
+    _result(err, 'Kompos sudah diambil');
   }
 
   Future<void> _delivered(PickupOrder o) async {
@@ -91,7 +99,9 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
       icon: Icons.warehouse_rounded,
     );
     if (!ok || !mounted) return;
-    _result(context.read<AppProvider>().confirmDelivered(o.id), 'Terima kasih! Kompos menunggu ditimbang.');
+    final err = await context.read<AppProvider>().confirmDelivered(o.id);
+    if (!mounted) return;
+    _result(err, 'Terima kasih! Kompos menunggu ditimbang.');
   }
 
   Future<void> _fail(PickupOrder o) async {
@@ -109,7 +119,9 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
       ],
     );
     if (reason == null || !mounted) return;
-    _result(context.read<AppProvider>().failPickup(o.id, reason), 'Laporan gagal jemput terkirim');
+    final err = await context.read<AppProvider>().failPickup(o.id, reason);
+    if (!mounted) return;
+    _result(err, 'Laporan gagal jemput terkirim');
   }
 
   Future<void> _reject(PickupOrder o) async {
@@ -127,7 +139,9 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
       ],
     );
     if (reason == null || !mounted) return;
-    _result(context.read<AppProvider>().rejectOrder(o.id, reason), 'Kompos ditolak, warga sudah diberi tahu');
+    final err = await context.read<AppProvider>().rejectOrder(o.id, reason);
+    if (!mounted) return;
+    _result(err, 'Kompos ditolak, warga sudah diberi tahu');
   }
 
   // ─── UI ────────────────────────────────────────────────────────────────

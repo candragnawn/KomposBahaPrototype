@@ -1,5 +1,6 @@
 import java.io.FileInputStream
 import java.util.Properties
+import org.gradle.api.GradleException
 
 plugins {
     id("com.android.application")
@@ -7,13 +8,24 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// ─── Signing rilis Play Store ───────────────────────────────────────────────
-// Buat file android/key.properties (lihat README.md). Jika file belum ada,
-// build rilis memakai debug key (hanya untuk uji coba, TIDAK untuk Play Store).
+// ─── Signing rilis Play Store (STRICT) ──────────────────────────────────────
+// Buat file android/key.properties (salin dari android/key.properties.example).
+// Build release akan GAGAL secara eksplisit jika file key.properties belum ada
+// (tidak pernah diam-diam fallback ke debug key).
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
+val isReleaseBuildRequested = gradle.startParameter.taskNames.any { taskName ->
+    taskName.contains("Release", ignoreCase = false) && !taskName.contains("Test", ignoreCase = false)
+}
+
 if (keystorePropertiesFile.exists()) {
-    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+    FileInputStream(keystorePropertiesFile).use { keystoreProperties.load(it) }
+} else if (isReleaseBuildRequested) {
+    throw GradleException(
+        "Release signing requires android/key.properties. " +
+            "Copy android/key.properties.example to android/key.properties and configure your upload keystore. " +
+            "Refusing to fall back to debug signing."
+    )
 }
 
 android {
@@ -35,23 +47,33 @@ android {
     }
 
     signingConfigs {
-        create("release") {
-            if (keystorePropertiesFile.exists()) {
-                keyAlias = keystoreProperties["keyAlias"] as String
-                keyPassword = keystoreProperties["keyPassword"] as String
-                storeFile = file(keystoreProperties["storeFile"] as String)
-                storePassword = keystoreProperties["storePassword"] as String
+        if (keystorePropertiesFile.exists()) {
+            create("release") {
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                    ?: throw GradleException("keyAlias missing in android/key.properties")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+                    ?: throw GradleException("keyPassword missing in android/key.properties")
+                storeFile = file(
+                    keystoreProperties.getProperty("storeFile")
+                        ?: throw GradleException("storeFile missing in android/key.properties")
+                )
+                storePassword = keystoreProperties.getProperty("storePassword")
+                    ?: throw GradleException("storePassword missing in android/key.properties")
             }
         }
     }
 
     buildTypes {
         release {
-            signingConfig = if (keystorePropertiesFile.exists()) {
-                signingConfigs.getByName("release")
-            } else {
-                signingConfigs.getByName("debug")
+            if (keystorePropertiesFile.exists()) {
+                signingConfig = signingConfigs.getByName("release")
             }
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
     }
 }

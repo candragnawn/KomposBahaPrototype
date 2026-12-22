@@ -113,7 +113,7 @@ class _RewardFormScreenState extends State<RewardFormScreen> {
     super.dispose();
   }
 
-  void _save() {
+  Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
     final base = widget.reward;
     final r = base == null
@@ -135,7 +135,8 @@ class _RewardFormScreenState extends State<RewardFormScreen> {
             category: _category,
             isActive: _active,
           );
-    final err = context.read<AppProvider>().upsertReward(r);
+    final err = await context.read<AppProvider>().upsertReward(r);
+    if (!mounted) return;
     if (err != null) {
       showKbSnack(context, err, error: true);
       return;
@@ -153,7 +154,8 @@ class _RewardFormScreenState extends State<RewardFormScreen> {
       confirmLabel: 'Ya, hapus',
     );
     if (!ok || !mounted) return;
-    final msg = context.read<AppProvider>().deleteReward(widget.reward!.id);
+    final msg = await context.read<AppProvider>().deleteReward(widget.reward!.id);
+    if (!mounted) return;
     showKbSnack(context, msg);
     Navigator.of(context).pop();
   }
@@ -287,7 +289,8 @@ class _AdminRedemptionsScreenState extends State<AdminRedemptionsScreen> {
       icon: Icons.handshake_rounded,
     );
     if (!ok || !mounted) return;
-    final err = context.read<AppProvider>().completeRedemption(r.id);
+    final err = await context.read<AppProvider>().completeRedemption(r.id);
+    if (!mounted) return;
     showKbSnack(context, err ?? 'Hadiah berhasil diserahkan', error: err != null);
     if (err == null) {
       setState(() {
@@ -306,7 +309,8 @@ class _AdminRedemptionsScreenState extends State<AdminRedemptionsScreen> {
       confirmLabel: 'Ya, batalkan',
     );
     if (!ok || !mounted) return;
-    final err = context.read<AppProvider>().cancelRedemption(r.id);
+    final err = await context.read<AppProvider>().cancelRedemption(r.id);
+    if (!mounted) return;
     showKbSnack(context, err ?? 'Penukaran dibatalkan', error: err != null);
   }
 

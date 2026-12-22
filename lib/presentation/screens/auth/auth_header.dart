@@ -63,7 +63,7 @@ class AuthHeroHeader extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Kompos Baha',
+                      'GoBaha',
                       style: AppTypography.displaySmall.copyWith(color: AppColors.primaryDark),
                     ),
                     const SizedBox(height: 2),

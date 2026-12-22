@@ -86,8 +86,9 @@ class _ReplySheetState extends State<_ReplySheet> {
     super.dispose();
   }
 
-  void _send() {
-    final err = context.read<AppProvider>().replyComplaint(widget.complaint.id, _reply.text, _status);
+  Future<void> _send() async {
+    final err = await context.read<AppProvider>().replyComplaint(widget.complaint.id, _reply.text, _status);
+    if (!mounted) return;
     if (err != null) {
       showKbSnack(context, err, error: true);
       return;
@@ -207,7 +208,7 @@ class _AnnouncementFormScreenState extends State<AnnouncementFormScreen> {
     super.dispose();
   }
 
-  void _save() {
+  Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
     final base = widget.announcement;
     final a = base == null
@@ -220,7 +221,8 @@ class _AnnouncementFormScreenState extends State<AnnouncementFormScreen> {
             createdAt: DateTime.now(),
           )
         : base.copyWith(title: _title.text.trim(), body: _body.text.trim(), isActive: _active, isPinned: _pinned);
-    final err = context.read<AppProvider>().upsertAnnouncement(a, broadcast: !_isEdit && _broadcast);
+    final err = await context.read<AppProvider>().upsertAnnouncement(a, broadcast: !_isEdit && _broadcast);
+    if (!mounted) return;
     if (err != null) {
       showKbSnack(context, err, error: true);
       return;
@@ -238,7 +240,8 @@ class _AnnouncementFormScreenState extends State<AnnouncementFormScreen> {
       confirmLabel: 'Ya, hapus',
     );
     if (!ok || !mounted) return;
-    context.read<AppProvider>().deleteAnnouncement(widget.announcement!.id);
+    await context.read<AppProvider>().deleteAnnouncement(widget.announcement!.id);
+    if (!mounted) return;
     showKbSnack(context, 'Pengumuman dihapus');
     Navigator.of(context).pop();
   }

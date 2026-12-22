@@ -137,14 +137,15 @@ class _ComplaintFormScreenState extends State<ComplaintFormScreen> {
     super.dispose();
   }
 
-  void _send() {
+  Future<void> _send() async {
     setState(() => _submitted = true);
     if (_topic == null) return;
-    final err = context.read<AppProvider>().submitComplaint(
+    final err = await context.read<AppProvider>().submitComplaint(
           topic: _topic!,
           description: _desc.text,
           orderCode: _orderCode,
         );
+    if (!mounted) return;
     if (err != null) {
       showKbSnack(context, err, error: true);
       return;

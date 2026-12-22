@@ -140,10 +140,10 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
                     child: Transform.translate(
                       offset: Offset(0, 24 * (1 - _title.value)),
                       child: Text(
-                        'GOBAHA',
+                        'GoBaha',
                         style: AppTypography.displayMedium.copyWith(
                           color: AppColors.primaryDark,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w800,
                           letterSpacing: 2 + 6 * _title.value,
                         ),
                       ),

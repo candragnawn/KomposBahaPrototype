@@ -58,13 +58,14 @@ class _VerifyScreenState extends State<VerifyScreen> {
       icon: Icons.verified_rounded,
     );
     if (!ok || !mounted) return;
-    final err = app.verifyOrder(
+    final err = await app.verifyOrder(
       orderId: o.id,
       officialKg: w,
       quality: _quality!,
       checklist: _checks.toList(),
       photoPath: _photo,
     );
+    if (!mounted) return;
     if (err != null) {
       showKbSnack(context, err, error: true);
       return;
