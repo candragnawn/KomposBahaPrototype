@@ -8,6 +8,9 @@
 -keep class io.flutter.** { *; }
 -keep class io.flutter.plugins.** { *; }
 
+# Flutter deferred components reference Play Core, which GoBaha does not use.
+-dontwarn com.google.android.play.core.**
+
 # Keep Kotlin metadata & coroutines
 -keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod,Exceptions
 -keep class kotlin.Metadata { *; }
